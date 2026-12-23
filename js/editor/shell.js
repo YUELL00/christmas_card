@@ -53,6 +53,13 @@ const nextBtn = $('stepNext');
 const backBtn = $('editorBack');
 const DEFAULT_TEXT = contentEditor.defaultValue;
 
+const used = new Set();            // tools this person has changed something in
+function markUsed() {
+  const has = id => (id === 'wrap' ? ['paper', 'ribbon', 'stickers'].some(x => used.has(x)) : id === 'to' ? !!toName() : id === 'from' ? !!fromName() : used.has(id));
+  document.querySelectorAll('.tool-btn[data-tool], .drawer-tab[data-tool]').forEach(b => b.classList.toggle('is-used', has(b.dataset.tool)));
+}
+export function useTool(id, on_ = true) { if (on_) used.add(id); else used.delete(id); markUsed(); saveSoon(); }
+
 export let step = 'cover';
 export let tool = null;            // the open tool, or null (look)
 app.treeTouched = false;
@@ -102,6 +109,7 @@ function toolButton(id, cls) {
 function renderTools() {
   toolRow.replaceChildren(...(ROW[step] || TOOLS[step]).map(id => toolButton(id, 'tool-btn')));
   drawerTabs.replaceChildren(...TOOLS[step].map(id => { const b = toolButton(id, 'drawer-tab'); b.setAttribute('role', 'tab'); return b; }));
+  markUsed();
 }
 
 export function setTool(next, { silent = false } = {}) {
@@ -145,7 +153,14 @@ export function openTool(at, id) {
   setTool(id);
 }
 $('drawerDone').innerHTML = icon('check', { size: 20 });
-$('drawerDone').addEventListener('click', () => setTool(null));
+// the tick while writing only finishes the typing; the tree's editor stays open
+let wasWriting = false;
+$('drawerDone').addEventListener('pointerdown', () => { wasWriting = tool === 'words' && (document.activeElement === contentEditor || (phone() && wordsTool.classList.contains('is-writing'))); });
+$('drawerDone').addEventListener('click', () => {
+  if (!wasWriting) { setTool(null); return; }
+  wasWriting = false;
+  contentEditor.blur(); wordsTool.classList.remove('is-writing'); frame();
+});
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && tool && phone() && !app.resultMode) setTool(null); });
 ['toName', 'fromName', 'giftName', 'giftNote'].forEach(id => $(id).addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.isComposing) return;
@@ -261,10 +276,10 @@ desktopLayout.addEventListener('change', () => { setTab(step); handleViewportRes
 // setEditorBack(fn): a temporary override (the reply flow), setEditorBack(null) ends it.
 let defaultBack = null, overrideBack = null;
 const backHandler = () => overrideBack || defaultBack;
-const syncBack = () => { backBtn.hidden = !backHandler(); };
+const HOME = '<svg class="ui-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5h3v5H18V9.5"/></svg>';
+const syncBack = () => { backBtn.hidden = !backHandler(); backBtn.innerHTML = overrideBack ? icon('back') : HOME; };
 export function setDefaultEditorBack(fn) { defaultBack = fn; syncBack(); }
 export function setEditorBack(fn) { overrideBack = fn; syncBack(); }
-backBtn.innerHTML = icon('back');
 backBtn.addEventListener('click', () => { const fn = backHandler(); if (fn) fn(); });
 syncBack();
 export function setDoneLabel(text) { generate.textContent = text || t('editor.done'); }
@@ -280,7 +295,15 @@ export function updateSteps() {
     letter: !!fromName() || !!app.letterTouched
   };
   STEPS.forEach(k => TABS[k].classList.toggle('is-done', mine[k]));
+  markUsed();
 }
+const usedHere = e => {
+  const s = e.target.closest('.tool[data-tool]');
+  if (!s || e.target.closest('#resetContent, #resetControls, [data-clear]')) return;
+  if (e.type === 'click' && !e.target.closest('button:not([role="tab"]):not(.face-tab):not(.write-own)')) return;
+  useTool(s.dataset.tool);
+};
+['click', 'input', 'change'].forEach(n => drawer.addEventListener(n, usedHere));
 const touchTree = () => { app.treeTouched = true; updateSteps(); };
 $('treePane').addEventListener('input', touchTree);
 $('treePane').addEventListener('change', touchTree);
@@ -297,7 +320,7 @@ function saveSoon() {
 }
 function save() {
   if (app.resultMode || app.sharedView || appShell.classList.contains('is-replying')) return;
-  saveDraft({ v: 2, state: collectState(), step, touched: app.treeTouched, touchedMore: [!!app.giftsTouched, !!app.letterTouched], look: !!app.lookChosen });
+  saveDraft({ v: 2, state: collectState(), step, touched: app.treeTouched, touchedMore: [!!app.giftsTouched, !!app.letterTouched], look: !!app.lookChosen, used: [...used] });
 }
 panel.addEventListener('input', saveSoon);
 panel.addEventListener('change', saveSoon);
@@ -317,7 +340,7 @@ export function setTouched(tree = false, gifts = false, letter = false) {
   app.treeTouched = !!tree; app.giftsTouched = !!gifts; app.letterTouched = !!letter;
   updateSteps();
 }
-export const resetTouched = () => { app.lookChosen = false; setTouched(); };
+export const resetTouched = () => { app.lookChosen = false; used.clear(); setTouched(); };
 
 // On a plain visit: bring back what was being made last time.
 export function hasDraft() {
@@ -338,6 +361,8 @@ export function restoreDraft() {
   } catch (_) { return false; }
   setTouched(saved.touched, ...(saved.touchedMore || []));
   app.lookChosen = !!saved.look;
+  used.clear(); (saved.used || []).forEach(x => used.add(x));
+  updateSteps();
   setTab(saved.step || 'cover');
   return true;
 }

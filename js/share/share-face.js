@@ -7,7 +7,7 @@ import { app, on, emit } from '../core/state.js';
 import { downloadBlob, whenIdle } from '../core/util.js';
 import { baseUrl, collectState, linkOf, linkHasPhoto } from './link.js';
 import { drawStory, saveStory, storyFile, storyGeo } from './story.js';
-import { shareCard, wentOut } from './deliver.js';
+import { shareCard, wentOut, copyText, shareMessage } from './deliver.js';
 import { toast } from '../ui/toast.js';
 
 const shareView = $('shareView');   // the whole share image (the one 保存图片 saves), shown where the tree was
@@ -50,13 +50,7 @@ export function prepareShare() {
 
 async function copyShareLink() {
   const button = $('copyLink');
-  try {
-    await navigator.clipboard.writeText(shareLink.value);
-  } catch (_) {
-    shareLink.focus();
-    shareLink.select();
-    try { document.execCommand('copy'); } catch (__) {}
-  }
+  await copyText(shareMessage(shareLink.value));
   button.textContent = t('share.copied');
   setTimeout(() => { button.textContent = t('share.copy'); }, 1600);
   toast(t('share.copiedNext'), { ms: 3200 });

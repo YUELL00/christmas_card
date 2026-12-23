@@ -18,7 +18,7 @@ import { t } from '../i18n/index.js';
 import { $, poster, appShell } from '../core/dom.js';
 import { toName, fromName } from '../editor/settings.js';
 import { app, on, emit } from '../core/state.js';
-import { prefersReducedMotion } from '../core/env.js';
+import { prefersReducedMotion, desktopLayout } from '../core/env.js';
 import { wait, clamp01 } from '../core/util.js';
 import { noiseBurst, tone, buzz, ensureAudio, sfx } from '../fx/audio.js';
 import { onImageLoad } from '../gift/images.js';
@@ -73,14 +73,17 @@ const topProbe = document.createElement('div');       // as tall as the top edge
 topProbe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:0;height:var(--top)';
 view.appendChild(topProbe);
 export function layout() {
-  const W = view.clientWidth, H = view.clientHeight;
   const home = view.classList.contains('is-home');
+  // a computer: the buttons stand in a column beside the card (css/desktop.css, --side)
+  const side = !home && desktopLayout.matches;
+  view.classList.toggle('is-side', side);
+  const W = view.clientWidth - (side ? 380 : 0), H = view.clientHeight;
   // below the title (or the home page's buttons), above the actions, with air on both sides
   const fresh = view.classList.contains('is-fresh');
   const edge = topProbe.offsetHeight;
   const TOP = edge + (home ? 56 : 8 + Math.max(28, titleEl.offsetHeight + (bannerEl.hidden ? 0 : bannerEl.offsetHeight + 6)) + (fresh ? 24 : 18));
   // a finished card has more under it, in some languages on one line more
-  const BOTTOM = home ? 128 : fresh ? Math.max(236, footEl.offsetHeight + 10) : note.hidden ? 124 : Math.max(124, footEl.offsetHeight + 14);
+  const BOTTOM = side ? 32 : home ? 128 : fresh ? Math.max(236, footEl.offsetHeight + 10) : note.hidden ? 124 : Math.max(124, footEl.offsetHeight + 14);
   view.style.setProperty('--cv-top', `${TOP}px`);
   view.style.setProperty('--cv-bottom', `${BOTTOM}px`);
   const availW = W - 24, availH = Math.max(200, H - TOP - BOTTOM - 16);

@@ -60,6 +60,13 @@ export function pack(state, bases) {
     w.put((state.g || []).length, 3);
     (state.g || []).forEach((g, i) => { if (w.flag(!same(g, base.g[i]))) packGift(w, g, state, i); });
   }
+  // Sticker sizes come last, and only when one was changed: a link without them ends in nothing but
+  // zeros here, so links made before sizes existed still read the same.
+  const sizes = (state.g || []).flatMap(g => g[7].filter((_, k) => k % 4 === 3).map(v => Math.floor(v / 12)));
+  if (sizes.some(Boolean)) {
+    w.flag(true);
+    sizes.forEach(code => { if (w.flag(code)) w.put(code, 5); });
+  }
   return w;
 }
 
@@ -88,6 +95,9 @@ export function unpack(r, bases) {
     for (let i = 0; i < n; i += 1) s.g.push(r.is() ? unpackGift(r, s, i) : base.g[i]);
     if (!n) delete s.g;
   } else s.g = base.g.slice();
+  if (r.p < r.b.length && r.is()) {
+    (s.g || []).forEach(g => { for (let k = 3; k < g[7].length; k += 4) if (r.is()) g[7][k] += 12 * r.get(5); });
+  }
   return s;
 }
 
@@ -147,7 +157,7 @@ function packGift(w, [item, name, note, p, c, tie, rc, flat, photo], state, i) {
   w.put(flat.length / 4, 4);
   for (let k = 0; k < flat.length; k += 4) {
     w.put(place(STICKERS, flat[k]), WIDTH.sticker);
-    w.put(Math.round(flat[k + 1] * 127 / 1000), 7); w.put(Math.round(flat[k + 2] * 127 / 1000), 7); w.put(flat[k + 3], 4);
+    w.put(Math.round(flat[k + 1] * 127 / 1000), 7); w.put(Math.round(flat[k + 2] * 127 / 1000), 7); w.put(flat[k + 3] % 12, 4);
   }
   if (w.flag(typeof photo === 'string')) {       // no bytes: there is a photo, but not in this link
     const px = atob(photo);

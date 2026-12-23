@@ -6,6 +6,7 @@
 
 import { tracker, turnTo, spring } from '../input/motion.js';
 import { t, currentLang } from '../i18n/index.js';
+import { desktopLayout } from '../core/env.js';
 import { $, appShell } from '../core/dom.js';
 import { toName, fromName } from '../editor/settings.js';
 import { app, on, emit } from '../core/state.js';
@@ -123,7 +124,7 @@ let pw = 0;
 function sizePreview() {
   const w = preview.clientWidth, h = preview.clientHeight;
   if (!w || !h) return;
-  const wide = w > 700;
+  const wide = w > (desktopLayout.matches ? 600 : 700);      // both pages side by side
   pw = Math.floor(Math.min(wide && isOpen ? w * 0.94 / 2 : w * 0.84, h * 0.97 * 9 / 16));
   pw -= (w - pw) % 2;                                     // centred on whole pixels, or its picture is soft
   book.style.setProperty('--pw', `${pw}px`);

@@ -34,7 +34,7 @@ export default {
   "a11y.toolDone": "收起",
   "a11y.msgChips": "现成的信",
   // the film after 完成 (film/film.js)
-  "film.aria": "短片：贺卡翻开，圣诞树亮起来，信写好，贺卡合上",
+  "film.aria": "短片：贺卡翻开，圣诞树亮起来，信写好，礼物拆开，贺卡合上",
   "film.again": "再看一遍",
   // names left out, asked before sending
   "names.both": "写上名字再送出",
@@ -286,6 +286,7 @@ export default {
   "share.nativeBtn": "分享给朋友",
   "share.previewAlt": "贺卡分享图",
   "share.sentCopied": "链接已复制，到聊天里粘贴发给对方，TA 才能打开完整的贺卡",
+  "share.sentWithLink": "图片和链接一起发出去了；如果聊天里没看到链接，直接粘贴就行",
   "share.sentNoCopy": "图片已分享，但链接没能自动复制：请再点「复制链接」，发给对方",
   "share.linkShared": "链接已分享",
   "share.savedCopied": "图片已保存，链接也复制了：发出图片后，再粘贴链接给对方",
@@ -349,7 +350,7 @@ export default {
   "ui.edNote": "每行一层，最后一行是树干",
   "ui.gcSealLabel": "交换后开启",
   "ui.giftApplyAll": "用到全部礼物",
-  "ui.giftHelp": "拖动摆位置，点一下转角度，拖出去就撕掉",
+  "ui.giftHelp": "拖动摆位置，点一下转角度，双指缩放大小，拖出去就撕掉",
   "ui.giftRemove": "删掉这个礼物",
   "ui.resetContent": "恢复默认",
   "ui.resetControls": "恢复默认排版",

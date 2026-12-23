@@ -103,7 +103,7 @@ export function lidOver() {}
 export function stickerRect(st, box) {
   const def = stickerById(st.id);
   const a = def ? def.a : 1;
-  const base = box.s * 0.18;
+  const base = box.s * 0.18 * (st.z || 1);
   return { cx: box.x + st.x * box.w, cy: box.y + st.y * box.h, w: base * Math.sqrt(a), h: base / Math.sqrt(a), rot: st.r * Math.PI / 6 };
 }
 

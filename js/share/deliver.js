@@ -5,6 +5,7 @@
 // What the browser allows: sharing files needs https and a tap, and exists on phones and in Safari /
 // Edge / Chrome on Windows and Mac, not in desktop Firefox. Apps decide what they keep: most take the
 // picture, many drop any text or link that comes with it, which is why the link goes to the clipboard.
+// The link also goes into the text sent with the picture, for the apps that keep it.
 // Where files can not be shared the link alone is shared, or the picture is downloaded.
 
 import { t } from '../i18n/index.js';
@@ -31,12 +32,21 @@ export function copyText(text) {
   return Promise.resolve(legacy());
 }
 
+// What goes on the clipboard: a line in the sender's language, then the link on its own line (chat apps
+// make it tappable there).
+export const shareMessage = link => `${t('share.nativeText')}\n${link}`;
+// The most a picture's caption can safely be (Telegram and WhatsApp cut longer ones, which would break
+// the link). Only a card with a photo in it has a link this long.
+const CAPTION_MAX = 1000;
+
 // did the card leave this page? (closing the phone's share sheet is not sending)
 export const wentOut = how => how === 'files' || how === 'link' || how === 'download';
 
 // file: a File (or a promise of one) with the card picture; link: the card's link.
 export async function shareCard({ file, link, title, text }) {
-  const copying = copyText(link);                       // first, while the tap is fresh
+  const copying = copyText(shareMessage(link));         // first, while the tap is fresh
+  const caption = `${text}\n${link}`;
+  const withLink = caption.length <= CAPTION_MAX;
   const f = await file;
   let how = 'none';                                     // files | link | download | cancel
   const attempt = async data => {
@@ -44,7 +54,7 @@ export async function shareCard({ file, link, title, text }) {
     catch (e) { return e && e.name === 'AbortError' ? 'cancel' : 'fail'; }
   };
   if (f && navigator.share && navigator.canShare && navigator.canShare({ files: [f] })) {
-    const r = await attempt({ files: [f], title, text });
+    const r = await attempt({ files: [f], title, text: withLink ? caption : text });
     if (r === 'ok') how = 'files'; else if (r === 'cancel') how = 'cancel';
   }
   if (how === 'none' && navigator.share) {              // no file sharing here: share the link itself
@@ -53,7 +63,7 @@ export async function shareCard({ file, link, title, text }) {
   }
   if (how === 'none' && f) { downloadBlob(f, f.name); how = 'download'; }
   const copied = await copying;
-  if (how === 'files') toast(t(copied ? 'share.sentCopied' : 'share.sentNoCopy'), { ms: 5200 });
+  if (how === 'files') toast(t(!copied ? 'share.sentNoCopy' : withLink ? 'share.sentWithLink' : 'share.sentCopied'), { ms: 5200 });
   else if (how === 'link') toast(t('share.linkShared'), { ms: 3200 });
   else if (how === 'download') toast(t(copied ? 'share.savedCopied' : 'share.savedNoCopy'), { ms: 5200 });
   else if (how === 'cancel' && copied) toast(t('share.copiedOnly'), { ms: 3200 });

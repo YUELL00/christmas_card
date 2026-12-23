@@ -1,11 +1,12 @@
 // The gifts under the tree: app.gifts (up to six), their defaults, and the compact form
 // they take in the share link.
 //
-// A gift: { item, name, note, paper: { p, c }, ribbon: { style, c }, stickers: [{ id, x, y, r }] }
+// A gift: { item, name, note, paper: { p, c }, ribbon: { style, c }, stickers: [{ id, x, y, r, z? }] }
 //   item     id from data/gifts.js
 //   paper.p  pattern id (gift/paper.js), paper.c which of its colours
 //   ribbon   style 'cross' | 'band' | 'none'; c an id from gift/ribbon.js
-//   stickers x, y: centre in the box, 0..1; r: rotation in 30° steps
+//   stickers x, y: centre in the box, 0..1; r: rotation in 30° steps;
+//            z: size, only when not 1
 //   photo    only for a 'polaroid': the photo's bytes in base64 (gift/photo.js), at most one per card;
 //   photoAway  the card has a photo, but it was left out of this (QR) link
 // Runtime only (never in the link): opened.
@@ -23,6 +24,13 @@ export const MAX_GIFTS = 6;
 export const NAME_MAX = 16;
 export const NOTE_MAX = 60;
 export const MAX_STICKERS = 8;
+export const STICKER_MIN = 0.5;
+export const STICKER_MAX = 2.6;
+
+// In the link form a sticker's size rides on its rotation: r (0..11) + 12 × size code. 0 is the normal
+// size; otherwise (z × 10) − 4, so 1..22. Cards saved before sizes existed read as normal.
+const sizeCode = z => { const n = Math.round((z || 1) * 10); return n === 10 ? 0 : n - 4; };
+const codeSize = code => (code ? Math.max(STICKER_MIN, Math.min(STICKER_MAX, (code + 4) / 10)) : 1);
 
 // Each new gift gets the next look, so a pile under the tree is varied from the start.
 const STARTER_LOOKS = [
@@ -75,7 +83,7 @@ export function encodeGifts(gifts) {
   return gifts.map(g => [
     g.item, g.name, noteOut(g), g.paper.p, g.paper.c,
     STYLE_CODE[g.ribbon.style] || 'c', g.ribbon.c,
-    g.stickers.flatMap(s => [s.id, Math.round(s.x * 1000), Math.round(s.y * 1000), s.r]),
+    g.stickers.flatMap(s => [s.id, Math.round(s.x * 1000), Math.round(s.y * 1000), s.r + 12 * sizeCode(s.z)]),
     ...(g.item === 'polaroid' && (g.photo || g.photoAway) ? [g.photo || ''] : [])
   ]);
 }
@@ -89,11 +97,13 @@ export function decodeGifts(list) {
     if (Array.isArray(flat)) {
       for (let i = 0; i + 3 < flat.length && stickers.length < MAX_STICKERS; i += 4) {
         if (!STICKERS.some(s => s.id === flat[i])) continue;
+        const turn = Math.max(0, Math.round(+flat[i + 3]) || 0), z = codeSize(Math.floor(turn / 12));
         stickers.push({
+          ...(z !== 1 ? { z } : {}),
           id: flat[i],
           x: Math.max(0, Math.min(1, (+flat[i + 1] || 0) / 1000)),
           y: Math.max(0, Math.min(1, (+flat[i + 2] || 0) / 1000)),
-          r: ((Math.round(+flat[i + 3]) || 0) % 12 + 12) % 12
+          r: turn % 12
         });
       }
     }

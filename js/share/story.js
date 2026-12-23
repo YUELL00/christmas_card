@@ -3,6 +3,7 @@
 // under torn kraft strips (one corner peeled back), their gifts still wrapped, and the QR code as
 // a gift tag tied on with a ribbon. Drawn from what is on the card right now.
 
+import { copyText, shareMessage } from './deliver.js';
 import { t } from '../i18n/index.js';
 import { poster } from '../core/dom.js';
 import { app } from '../core/state.js';
@@ -475,10 +476,10 @@ export function storyFile(canvas, name = 'christmas-card-story.png') {
   return p;
 }
 
-// Saves the image and copies the link (for the Stories link sticker). Call from a tap.
+// Saves the image and copies the message with the link (for the Stories link sticker). Call from a tap.
 // `canvas`: the preview that is already drawn; without it the image is drawn here.
 export async function saveStory(link, file = 'christmas-card-story.png', canvas = null) {
-  try { await navigator.clipboard.writeText(link); } catch (_) {}
+  await copyText(shareMessage(link));
   if (!canvas || !geos.has(canvas)) { canvas = document.createElement('canvas'); await drawStory(canvas, link); }
   const f = await storyFile(canvas, file);
   if (!f) return false;

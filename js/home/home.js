@@ -1,3 +1,4 @@
+import { currentLang } from '../i18n/index.js';
 // The home page: a finished card to play with, nothing else. A floating pill at the top:
 //   制作我的贺卡  start your own card from this one (a copy with its own id) in the editor
 //   Shuffle       catch another of the drifting cards
@@ -23,7 +24,7 @@ import { coverHTML } from '../card/covers.js';
 import { cardLang } from '../card/words.js';
 import { night, onPick } from '../card/night.js';
 import { setRole, toEditor, openFromLink } from '../card/exchange.js';
-import { setDefaultEditorBack } from '../editor/shell.js';
+import { setDefaultEditorBack, hasDraft, draftIsSent, restoreDraft } from '../editor/shell.js';
 import { listCards, loadDraft, findCard, changedSinceSent, saveCard, deleteCard, restoreCard } from '../core/store.js';
 import { toast } from '../ui/toast.js';
 import { newCardDoc, stashEditing } from './cards.js';
@@ -138,6 +139,20 @@ snowOn($('homeMake'), () => home.shown);
 on('home:make', makeMine);
 
 // The editor's ← leads home.
+const RESUME = { zh: '继续编辑', en: 'Continue editing', ms: 'Sambung edit', ja: '編集を続ける' };
+const resume = document.createElement('button');
+resume.type = 'button';
+resume.className = 'ui-pill is-glass-light home-resume';
+resume.textContent = RESUME[currentLang()] || RESUME.en;
+bar.querySelector('.home-main').before(resume);
+const syncResume = () => { resume.hidden = !hasDraft() || draftIsSent(); };
+new MutationObserver(syncResume).observe(view, { attributes: true, attributeFilter: ['class'] });
+syncResume();
+resume.addEventListener('click', () => {
+  if (busy) return;
+  ensureAudio();
+  smooth(() => { leaveHome(); toEditor(); restoreDraft(); }, 'forward');
+});
 setDefaultEditorBack(() => smooth(() => showHome(), 'back'));
 
 // ---------------- picking a card out of the night, and putting it back ----------------

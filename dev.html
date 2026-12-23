@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/bgm.css" />
   <link rel="stylesheet" href="css/transition.css" />
   <link rel="stylesheet" href="css/film.css" />
+  <link rel="stylesheet" href="css/desktop.css" />
 </head>
 <body>
   <!-- If the page cannot start on some phone, it says so instead of staying empty: one fresh reload by
@@ -165,10 +166,10 @@
         <div class="tool-row" id="toolRow" role="toolbar" data-i18n-attr="aria-label:a11y.toolRow"></div>
         <!-- the four stops as small pictures (the names are only read aloud); drawn here so they look the same on every phone -->
         <nav class="step-nav" aria-label="编辑步骤" data-i18n-attr="aria-label:a11y.stepNav">
-          <button class="step" id="tabCover" type="button" aria-label="封面" data-i18n-attr="aria-label:step.cover;title:step.cover"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3.500h15.500a2 2 0 0 1 2 2v21a2 2 0 0 1-2 2H9z" fill="var(--step-cv, #17473a)"/><path d="M9 3.500 5.500 5.300v21.400L9 28.500z" fill="#efe0c2"/><rect x="11.200" y="5.800" width="13" height="20.400" rx=".8" fill="none" stroke="#e2bd6b" stroke-width=".8"/><circle cx="17.700" cy="13.800" r="3.700" fill="none" stroke="#e8c675" stroke-width="1.700" stroke-dasharray="1.500 .55"/><path d="M17.700 17.200l-2 2.600M17.700 17.200l2 2.600" stroke="#d8494a" stroke-width="1.300" stroke-linecap="round"/><path d="M14.700 22.800h6" stroke="#e8c675" stroke-width="1" stroke-linecap="round"/></svg></button>
-          <button class="step" id="tabTree" type="button" aria-label="圣诞树" data-i18n-attr="aria-label:step.tree;title:step.tree"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 25h4v4h-4z" fill="#8a5a34"/><path d="M16 14.500 26 26H6z" fill="#1c6147"/><path d="M16 9.500l8 10H8z" fill="#257a58"/><path d="M16 5l6 8.500H10z" fill="#329269"/><path d="M16 1.600l1.150 2.400 2.600.350-1.900 1.800.470 2.600L16 7.500l-2.320 1.250.470-2.600-1.900-1.800 2.600-.350z" fill="#f0bd4a"/><g fill="#e04a47"><circle cx="13.300" cy="17" r="1.250"/><circle cx="20.500" cy="23" r="1.250"/></g><g fill="#f4cf76"><circle cx="18.300" cy="18" r="1.100"/><circle cx="12" cy="23.300" r="1.100"/><circle cx="17" cy="11.700" r="1"/></g></svg></button>
-          <button class="step" id="tabGifts" type="button" aria-label="礼物" data-i18n-attr="aria-label:step.gifts;title:step.gifts"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.500 14h21v13a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 27z" fill="#c5353a"/><rect x="4" y="9.800" width="24" height="5.700" rx="1.300" fill="#db4a4a"/><path d="M13.800 9.800h4.400v18.700h-4.400z" fill="#f0c460"/><path d="M16 9.600C11 10.300 7.300 8.800 8 5.800c.600-2.700 5.800-2.300 8 3.800zM16 9.600c5 .7 8.700-.8 8-3.800-.600-2.700-5.800-2.300-8 3.800z" fill="#f4cf76" stroke="#d79f35" stroke-width=".9" stroke-linejoin="round"/><circle cx="16" cy="9.300" r="1.700" fill="#e5ae42"/></svg></button>
-          <button class="step" id="tabLetter" type="button" aria-label="信" data-i18n-attr="aria-label:step.letter;title:step.letter"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.500" y="7" width="25" height="18.500" rx="1.800" fill="#fff7e6" stroke="#d8b87c" stroke-width="1"/><path d="M4.300 24.700 13 16.300M27.700 24.700 19 16.300" stroke="#e2c794" stroke-width="1" fill="none"/><path d="M4.200 7.700 14.600 17.300a2 2 0 0 0 2.800 0L27.800 7.700" fill="#fdebc8" stroke="#d8b87c" stroke-width="1" stroke-linejoin="round"/><path d="M16 21.300c-3.300-2.100-4.300-3.600-4.300-5.100a2.250 2.250 0 0 1 4.300-1 2.250 2.250 0 0 1 4.300 1c0 1.500-1 3-4.300 5.100z" fill="#d23c40"/></svg></button>
+          <button class="step" id="tabCover" type="button" aria-label="封面" data-i18n-attr="aria-label:step.cover;title:step.cover"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3.500h15.500a2 2 0 0 1 2 2v21a2 2 0 0 1-2 2H9z" fill="var(--step-cv, #17473a)"/><path d="M9 3.500 5.500 5.300v21.400L9 28.500z" fill="#efe0c2"/><rect x="11.200" y="5.800" width="13" height="20.400" rx=".8" fill="none" stroke="#e2bd6b" stroke-width=".8"/><circle cx="17.700" cy="13.800" r="3.700" fill="none" stroke="#e8c675" stroke-width="1.700" stroke-dasharray="1.500 .55"/><path d="M17.700 17.200l-2 2.600M17.700 17.200l2 2.600" stroke="#d8494a" stroke-width="1.300" stroke-linecap="round"/><path d="M14.700 22.800h6" stroke="#e8c675" stroke-width="1" stroke-linecap="round"/></svg><span class="step-name" aria-hidden="true" data-i18n="step.cover">封面</span></button>
+          <button class="step" id="tabTree" type="button" aria-label="圣诞树" data-i18n-attr="aria-label:step.tree;title:step.tree"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 25h4v4h-4z" fill="#8a5a34"/><path d="M16 14.500 26 26H6z" fill="#1c6147"/><path d="M16 9.500l8 10H8z" fill="#257a58"/><path d="M16 5l6 8.500H10z" fill="#329269"/><path d="M16 1.600l1.150 2.400 2.600.350-1.900 1.800.470 2.600L16 7.500l-2.320 1.250.470-2.600-1.900-1.800 2.600-.350z" fill="#f0bd4a"/><g fill="#e04a47"><circle cx="13.300" cy="17" r="1.250"/><circle cx="20.500" cy="23" r="1.250"/></g><g fill="#f4cf76"><circle cx="18.300" cy="18" r="1.100"/><circle cx="12" cy="23.300" r="1.100"/><circle cx="17" cy="11.700" r="1"/></g></svg><span class="step-name" aria-hidden="true" data-i18n="step.tree">圣诞树</span></button>
+          <button class="step" id="tabGifts" type="button" aria-label="礼物" data-i18n-attr="aria-label:step.gifts;title:step.gifts"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.500 14h21v13a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 27z" fill="#c5353a"/><rect x="4" y="9.800" width="24" height="5.700" rx="1.300" fill="#db4a4a"/><path d="M13.800 9.800h4.400v18.700h-4.400z" fill="#f0c460"/><path d="M16 9.600C11 10.300 7.300 8.800 8 5.800c.600-2.700 5.800-2.300 8 3.800zM16 9.600c5 .7 8.700-.8 8-3.800-.600-2.700-5.800-2.300-8 3.800z" fill="#f4cf76" stroke="#d79f35" stroke-width=".9" stroke-linejoin="round"/><circle cx="16" cy="9.300" r="1.700" fill="#e5ae42"/></svg><span class="step-name" aria-hidden="true" data-i18n="step.gifts">礼物</span></button>
+          <button class="step" id="tabLetter" type="button" aria-label="信" data-i18n-attr="aria-label:step.letter;title:step.letter"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.500" y="7" width="25" height="18.500" rx="1.800" fill="#fff7e6" stroke="#d8b87c" stroke-width="1"/><path d="M4.300 24.700 13 16.300M27.700 24.700 19 16.300" stroke="#e2c794" stroke-width="1" fill="none"/><path d="M4.200 7.700 14.600 17.300a2 2 0 0 0 2.800 0L27.800 7.700" fill="#fdebc8" stroke="#d8b87c" stroke-width="1" stroke-linejoin="round"/><path d="M16 21.300c-3.300-2.100-4.300-3.600-4.300-5.100a2.250 2.250 0 0 1 4.300-1 2.250 2.250 0 0 1 4.300 1c0 1.500-1 3-4.300 5.100z" fill="#d23c40"/></svg><span class="step-name" aria-hidden="true" data-i18n="step.letter">信</span></button>
           <button type="button" class="ui-btn is-go step-next" id="stepNext" data-i18n="editor.next">下一步</button>
           <button type="button" class="ui-btn is-go step-next" id="generateResult" hidden></button>
         </nav>
@@ -199,6 +200,10 @@
 
           <div class="panel-pane" id="treePane">
             <section class="tool" data-tool="words">
+              <div class="face-row no-type">
+                  <div class="face-tabs" id="faceTabs" role="group"></div>
+                  <button type="button" class="face-follow" id="faceFollow" hidden></button>
+                </div>
               <div class="template-chips no-type" id="templateChips" role="group" aria-label="文案款式" data-i18n-attr="aria-label:a11y.templateChips"></div>
               <button type="button" class="write-own no-type" id="writeOwn"></button>
               <textarea class="content-editor" id="contentEditor" spellcheck="false">HO HO HO
@@ -210,13 +215,7 @@
 出发
 明年到</textarea>
               <div class="ed-foot words-foot"><span class="ed-note"><span data-i18n="ui.edNote">每行一层，最后一行是树干</span><output class="row-count" id="rowCount" aria-live="polite" hidden></output></span><button class="gift-link" id="resetContent" type="button" data-i18n="ui.resetContent">恢复默认</button></div>
-              <details class="ed-more no-type" id="moreFaces">
-                <summary data-i18n="tree.moreFaces">四面写不同的话</summary>
-                <div class="ed-more-body face-row">
-                  <div class="face-tabs" id="faceTabs" role="group"></div>
-                  <button type="button" class="face-follow" id="faceFollow" hidden></button>
-                </div>
-              </details>
+
             </section>
             <section class="tool" data-tool="page">
               <div class="cover-grid" id="pageGrid" role="listbox" aria-label="内页" data-i18n-attr="aria-label:tool.page"></div>
@@ -342,7 +341,7 @@
             </section>
             <section class="tool" data-tool="stickers">
               <div class="sticker-grid" id="stickerGrid" aria-label="贴纸" data-i18n-attr="aria-label:a11y.stickerGrid"></div>
-              <div class="ed-foot"><span class="ed-note" data-i18n="ui.giftHelp">拖动摆位置，点一下转角度，拖出去就撕掉</span><button class="gift-link" id="stickersClear" type="button" data-i18n="ui.stickersClear">全部撕掉</button></div>
+              <div class="ed-foot"><span class="ed-note" data-i18n="ui.giftHelp">拖动摆位置，点一下转角度，双指缩放大小，拖出去就撕掉</span><button class="gift-link" id="stickersClear" type="button" data-i18n="ui.stickersClear">全部撕掉</button></div>
             </section>
           </div>
 

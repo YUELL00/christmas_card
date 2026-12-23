@@ -1,9 +1,10 @@
 // The little film after 完成: one unhurried camera move through the card just made. The room goes
 // dark, the cover opens, the kraft paper lets go strip by strip; the page dims and the tree lights up
-// from the bottom, line by line, until the star is lit. The letter is written, line after line; the
-// gifts only stir (what is in them stays between the maker and whoever gets the card). Then the card
+// from the bottom, line by line, until the star is lit. The letter is written, line after line; then
+// the presents are unwrapped, all at once, to show what is inside (film/gifts.js). Then the card
 // shuts, exactly where the finished card stands on the page underneath, and the celebration follows
-// there (fx/celebrate.js). Eight to nine seconds; one thing moves at a time.
+// there (fx/celebrate.js). Eight to nine seconds, plus about four for the
+// presents; one thing moves at a time.
 //
 // It plays to the end whatever is touched; Escape and the phone's back button end it.
 // It is only a picture of the card: copies on a layer of their own; nothing of the real card (what is
@@ -21,6 +22,7 @@ import { enter3D, kickPyr, pyrState, faceData, faceEls, frontIndex } from '../tr
 import { deckle } from '../reveal/strips.js';
 import { musicPlaying, duck } from '../fx/bgm.js';
 import { renderGiftRow } from '../gift/pile.js';
+import { giftAct } from './gifts.js';
 import { posterSnapshot, cv } from '../card/view.js';
 import { night as snow } from '../card/night.js';
 import { reach } from '../skins/words.js';
@@ -150,10 +152,12 @@ async function play({ page, front, posterW, onEnd, after = null }) {
   const LIT = BARE - 0.12, rowGap = Math.min(0.15, 1.1 / N), STAR = LIT + rowGap * N + 0.05;
   const PAN = STAR + 0.95, WRITE = PAN + 0.5;
   const lineGap = Math.min(0.25, 1.4 / lines.length), WROTE = WRITE + lineGap * (lines.length - 1) + 0.6;
-  const SHUT = WROTE + 0.35, END = SHUT + 1.05;
 
   // with music playing, bells without a pitch; notes only when it is quiet
   const ring = (notes, vol) => { if (musicPlaying()) sfx.jingle(vol); else notes(); };
+  // then the presents, one after another; the card holds still meanwhile
+  const act = giftAct(root, boxes, { start: WROTE, cy: H * 0.48, ring });
+  const DONE = WROTE + act.total, SHUT = act.total ? DONE + 0.3 : WROTE + 0.35, END = SHUT + 1.05;
   // paper and card must be felt over the music
   const L = musicPlaying() ? 1.6 : 1.1;
   const tear = i => {
@@ -172,15 +176,16 @@ async function play({ page, front, posterW, onEnd, after = null }) {
     ...lines.map((l, i) => [WRITE + lineGap * i + 0.05, () => noiseBurst({ dur: 0.3, f0: 3000, f1: 2300, q: 1.6, vol: 0.06 * L, room: 0 })]),
     [SHUT, () => noiseBurst({ dur: 0.6, f0: 600, f1: 1700, q: 0.6, vol: 0.15 * L })],
     [0.75, () => snow.stop()], [SHUT + 0.2, () => snow.start()],      // behind the dark nobody sees it
-    [END - 0.1, () => { sfx.thud(); buzz(18); }]
+    [END - 0.1, () => { sfx.thud(); buzz(18); }],
+    ...act.cues
   ].sort((a, b) => a[0] - b[0]);
 
   function render(t) {
     // the camera
     const at = track(t, [[0.45, 0], [1.6, 1], [PAN, 1], [PAN + 0.95, 0], [END, 0]]);
-    const s = track(t, [[0, 1], [0.55, 0.95], [1.7, 1.1], [STAR + 0.4, 1.14], [PAN + 0.5, 1.08], [WROTE, 1.11], [SHUT + 0.6, 1.02], [END, 1]]);
-    const ry = track(t, [[0, 0], [0.6, -7], [1.7, 3], [STAR, -2], [PAN + 0.3, -4], [WROTE, 2], [SHUT + 0.3, 4], [END, 0]]);
-    const rx = track(t, [[0, 0], [0.6, 4], [1.7, 2], [STAR, 0], [WROTE, 2], [END, 0]]);
+    const s = track(t, [[0, 1], [0.55, 0.95], [1.7, 1.1], [STAR + 0.4, 1.14], [PAN + 0.5, 1.08], [WROTE, 1.11], [DONE, 1.11], [SHUT + 0.6, 1.02], [END, 1]]);
+    const ry = track(t, [[0, 0], [0.6, -7], [1.7, 3], [STAR, -2], [PAN + 0.3, -4], [WROTE, 2], [DONE, 2], [SHUT + 0.3, 4], [END, 0]]);
+    const rx = track(t, [[0, 0], [0.6, 4], [1.7, 2], [STAR, 0], [WROTE, 2], [DONE, 2], [END, 0]]);
     const dy = track(t, [[0, 0], [1.5, 1], [SHUT, 1], [END, 0]]) * (H * 0.485 - cy);
     const open = t < SHUT ? inOut(during(t, 0.45, 1.65)) : 1 - inOut(during(t, SHUT + 0.02, END - 0.06));
     const view = `translate3d(${(at * pw * s).toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${s.toFixed(4)}) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg)`;
@@ -225,11 +230,7 @@ async function play({ page, front, posterW, onEnd, after = null }) {
       const m = u >= 1 ? 'none' : `linear-gradient(90deg, #000 ${(p - 18).toFixed(1)}%, transparent ${p.toFixed(1)}%)`;
       if (l._m !== m) { l._m = m; l.style.webkitMaskImage = m; l.style.maskImage = m; }
     });
-    // the gifts stir once, still closed
-    boxes.forEach((b, i) => {
-      const u = during(t, WROTE - 0.35 + i * 0.13, WROTE + 0.25 + i * 0.13), h = Math.sin(u * Math.PI);
-      b.style.transform = `translateX(-50%) translateY(${(-9 * h * h).toFixed(2)}%) rotate(${(2.5 * Math.sin(u * Math.PI * 2)).toFixed(2)}deg)`;
-    });
+    act.render(t);
   }
 
   lines.forEach(l => { l._m = ''; l.style.webkitMaskImage = l.style.maskImage = 'linear-gradient(transparent, transparent)'; });
@@ -273,7 +274,7 @@ async function play({ page, front, posterW, onEnd, after = null }) {
       raf = requestAnimationFrame(frame);
     };
     window.addEventListener('keydown', function key(e) { if (!running) { window.removeEventListener('keydown', key); return; } if (e.key === 'Escape') quit(); });
-    running = { quit, get t() { return t; }, marks: { STRIP, LIT, STAR, PAN, WRITE, SHUT, END }, seek: v => { cancelAnimationFrame(raf); t = v; render(v); } };
+    running = { quit, get t() { return t; }, marks: { STRIP, LIT, STAR, PAN, WRITE, WROTE, SHUT, END }, seek: v => { cancelAnimationFrame(raf); t = v; render(v); } };
     window.__film = running;
     // the card lies still until its parts are painted (two quick frames in a row), then it begins
     const settle = (now, was = 0, calm = 0, tries = 0) => {

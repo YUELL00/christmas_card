@@ -10,10 +10,10 @@
 /* Phones: no live blur, no endless decorative repaints. */
 @media (pointer: coarse) {
   *, *::before, *::after { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  html.is-idle button.lp-gift:not(.is-opened), html.is-idle button.lp-gift:not(.is-opened)::before,
   html.is-idle .gc-seal, html.is-idle .card-view.is-home .home-make,
   html.is-idle .gcv-note:not(.is-read) .env { animation:none !important; }
   .gc-cover-paper, .gc-cover-paper::before, .gc-cover-paper::after { animation:none !important; mix-blend-mode:normal !important; }
   .gc-cover-paper.is-skin::after { display:none; }
   .sky-card.is-letter .env { filter:none; }
 }
+html.is-idle button.lp-gift:not(.is-opened), html.is-idle button.lp-gift:not(.is-opened)::before { will-change:transform, opacity; }

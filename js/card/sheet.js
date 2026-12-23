@@ -9,7 +9,7 @@ import { $ } from '../core/dom.js';
 import { downloadBlob } from '../core/util.js';
 import { drawStory, saveStory, storyFile, storyGeo } from '../share/story.js';
 import { linkHasPhoto } from '../share/link.js';
-import { shareCard, wentOut } from '../share/deliver.js';
+import { shareCard, wentOut, copyText, shareMessage } from '../share/deliver.js';
 import { toast } from '../ui/toast.js';
 
 const sheet = $('xSheet');
@@ -59,12 +59,7 @@ function gone() { out = true; if (sent) sent(); }
 
 async function copy() {
   const b = $('xSheetCopy');
-  try { await navigator.clipboard.writeText(link); } catch (_) {
-    const ta = document.createElement('textarea');
-    ta.value = link; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (__) {}
-    ta.remove();
-  }
+  await copyText(shareMessage(link));
   b.textContent = t('share.copied');
   setTimeout(() => { b.textContent = t('share.copy'); }, 1600);
   toast(t('share.copiedNext'), { ms: 3200 });

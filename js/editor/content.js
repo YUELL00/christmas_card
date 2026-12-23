@@ -14,7 +14,8 @@ import { withLook, wrapped } from '../skins/look.js';
 import { loadDoc, collectState, applyState } from '../share/link.js';
 import { toast } from '../ui/toast.js';
 import { sfx, noiseBurst, buzz } from '../fx/audio.js';
-import { setTouched } from './shell.js';
+import { setTouched, useTool } from './shell.js';
+import { newCardDoc } from '../home/cards.js';
 
 const norm = s => String(s || '').split('\n').map(l => l.trim()).filter(Boolean).join('\n');
 const readyWords = new Set(PRESETS.flatMap(p => [p.text, ...p.sides]).map(norm));
@@ -41,12 +42,43 @@ list.forEach((p, i) => {
 
 function mark() {
   const p = presetOf(app.doc.text);
+  clearBtn.hidden = !p;
   grid.querySelectorAll('.content-opt').forEach(b => { const on_ = !!p && b.dataset.preset === p.id; b.classList.toggle('is-on', on_); b.setAttribute('aria-pressed', String(on_)); });
 }
 
+const L = { zh: ['现成模板，可以不选', '取消模板', '已取消模板'], en: ['Ready-made, optional', 'Remove template', 'Template removed'], ms: ['Templat sedia ada, tidak wajib', 'Buang templat', 'Templat dibuang'], ja: ['テンプレート（任意）', '選択を解除', '解除しました'] }[currentLang()] || [];
+const head = document.createElement('div');
+head.className = 'content-head';
+head.innerHTML = `<span>${L[0]}</span><button type="button" class="gift-link" data-clear hidden>${L[1]}</button>`;
+grid.before(head);
+const clearBtn = head.querySelector('button');
+let prior = null;                  // the card as it was before the first template
+// back to what there was before; what the person wrote or chose themselves stays
+function clear() {
+  const d = app.doc, before = collectState();
+  const base = prior || { ...d, text: '圣诞快乐\n给你', sides: d.sides.map(() => null), gifts: [], card: { ...d.card, msg: '' } };
+  const own = x => !isReady(readyWords, norm(x));
+  loadDoc({
+    ...(prior && !app.lookChosen ? base : d),
+    id: d.id, to: d.to, from: d.from,
+    ...([d.text, ...d.sides].some(own) ? { text: d.text, sides: d.sides } : { text: base.text, sides: base.sides.slice() }),
+    gifts: giftsReady(d.gifts) ? base.gifts : d.gifts,
+    card: { ...(prior && !app.lookChosen ? base.card : d.card), to: d.card.to, from: d.card.from, msg: isReady(readyLetters, norm(d.card.msg)) ? base.card.msg : d.card.msg }
+  });
+  prior = null;
+  setTouched();
+  useTool('content', false);
+  mark();
+  grid.dispatchEvent(new Event('change', { bubbles: true }));
+  useTool('content', false);
+  toast(L[2], { action: { label: t('undo.undo'), onClick: () => { applyState(before); mark(); } } });
+}
+clearBtn.addEventListener('click', clear);
+
 function choose(p, i) {
   const d = app.doc, now = presetOf(d.text);
-  if (now && now.id === p.id) return;
+  if (now && now.id === p.id) { clear(); return; }
+  if (!now) prior = newCardDoc(d, { keepNames: true });
   const touched = [app.treeTouched, app.giftsTouched, app.letterTouched], look = !!app.lookChosen;
   const keep = {
     tree: ![d.text, ...d.sides].every(x => isReady(readyWords, norm(x))),

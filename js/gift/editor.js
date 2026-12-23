@@ -1,3 +1,4 @@
+import { PRESET_NOTES } from '../data/presets.js';
 // The 礼物 stop: up to six gifts, what is inside, the paper, the ribbon and stickers, with the
 // gift itself on the stage. Swipe sideways to go through the gifts, tap one to see what is
 // inside. While 贴纸 is open, stickers are moved right on the gift: drag to move, tap to turn,
@@ -17,10 +18,10 @@ import { drawGift, floorShadow, drawSticker, boxLayout, fitCanvas, hitSticker } 
 import { onImageLoad, loadImage } from './images.js';
 import { giftPicture, isCoupon, isPolaroid, photoFromFile } from './special.js';
 import { icon } from '../ui/icons.js';
-import { MAX_GIFTS, MAX_STICKERS, NOTE_MAX, newGift, giftsChanged, tagText } from './model.js';
+import { MAX_GIFTS, MAX_STICKERS, NOTE_MAX, STICKER_MIN, STICKER_MAX, newGift, giftsChanged, tagText } from './model.js';
 import { setTool } from '../editor/shell.js';
 import { setGiftSource } from '../editor/turn.js';
-import { prefersReducedMotion } from '../core/env.js';
+import { prefersReducedMotion, desktopLayout } from '../core/env.js';
 
 const slots = $('giftSlots');
 const preview = $('giftPreview');
@@ -218,10 +219,10 @@ function renderPicker() {
       img.src = giftThumb(item.id);
       b.appendChild(img);
       b.addEventListener('click', () => {
+        if (!current()) addGift({ stay: true });
         const g = current();
-        if (!g) return;
         // the note follows the gift as long as it is still the previous gift's own (or empty)
-        if (!g.note.trim() || g.note === defaultNote(g.item)) g.note = defaultNote(item.id);
+        if (!g.note.trim() || g.note === defaultNote(g.item) || PRESET_NOTES.includes(g.note)) g.note = defaultNote(item.id);
         g.item = item.id;
         sfx.note(GIFTS.indexOf(item) % 5);
         changed();
@@ -449,7 +450,8 @@ function removeGift() {
   sel = Math.max(0, Math.min(sel, app.gifts.length - 1));
   changed();
   offer();
-  if (!app.gifts.length) setTool(null);
+  // (on wide windows the drawer stays where it is: closing it would reopen 物品, which adds a gift again)
+  if (!app.gifts.length && !desktopLayout.matches) setTool(null);
 }
 
 $('giftApplyAll').addEventListener('click', () => {
@@ -607,12 +609,69 @@ function leaveBehind(off) {
   preview.parentNode.appendChild(el);
   old = { el, off };
 }
+// Two fingers: make a sticker bigger or smaller. The sticker is the one the first finger holds, else the
+// one under the second finger, else the one nearest the middle between them.
+const fingers = new Map();
+let pinch = null;
+const spread = () => { const [a, b] = [...fingers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+function startPinch(g) {
+  if (view !== 'wrapped' || !g.stickers.length) return false;
+  const { box } = stageBox();
+  let i = drag ? drag.i : -1;
+  const [a, b] = [...fingers.values()];
+  if (i < 0) i = hitSticker(g, box, b.x, b.y);
+  if (i < 0) i = hitSticker(g, box, a.x, a.y);
+  if (i < 0) {
+    const mx = ((a.x + b.x) / 2 - box.x) / box.w, my = ((a.y + b.y) / 2 - box.y) / box.h;
+    const near = g.stickers.map((s, k) => [Math.hypot(s.x - mx, s.y - my), k]).sort((p, q) => p[0] - q[0])[0];
+    if (near[0] > 0.45) return false;
+    i = near[1];
+  }
+  const st = g.stickers.splice(i, 1)[0];
+  g.stickers.push(st);
+  st.x = Math.max(0.03, Math.min(0.97, st.x));
+  st.y = Math.max(0.03, Math.min(0.97, st.y));
+  if (swipe) { swipe = null; slideTo(0); }
+  drag = null;
+  pinch = { st, d0: Math.max(10, spread()), z0: st.z || 1 };
+  preview.classList.remove('is-grabbing');
+  buzz(4);
+  drawPreview();
+  return true;
+}
+function movePinch(e) {
+  if (!fingers.has(e.pointerId)) return;
+  fingers.set(e.pointerId, localPoint(e));
+  if (!pinch || pinch.done || fingers.size < 2) return;
+  pinch.st.z = Math.max(STICKER_MIN, Math.min(STICKER_MAX, pinch.z0 * spread() / pinch.d0));
+  drawPreview();
+}
+function endPinch(e) {
+  if (!fingers.delete(e.pointerId) || !pinch) return;
+  if (!pinch.done) {                        // the first finger to lift ends it
+    pinch.done = true;
+    pinch.st.z = Math.round((pinch.st.z || 1) * 10) / 10;
+    if (pinch.st.z === 1) delete pinch.st.z;
+    changed();
+  }
+  if (!fingers.size) pinch = null;
+}
+
 preview.addEventListener('pointerdown', e => {
   const g = current();
   if (!g) { addGift(); return; }
+  if (e.isPrimary) { fingers.clear(); pinch = null; }
+  if (pinch) { fingers.set(e.pointerId, localPoint(e)); return; }
+  fingers.set(e.pointerId, localPoint(e));
+  if (fingers.size === 2) {
+    try { preview.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault();
+    startPinch(g);
+    return;
+  }
   const { box } = stageBox();
   const p = localPoint(e);
-  const hit = sub === 'stickers' && view === 'wrapped' ? hitSticker(g, box, p.x, p.y) : -1;
+  const hit = view === 'wrapped' ? hitSticker(g, box, p.x, p.y) : -1;
   if (hit < 0) {
     const caught = !!run;
     if (run) { run.stop(); run = null; }
@@ -637,6 +696,8 @@ preview.addEventListener('pointerdown', e => {
 preview.addEventListener('pointermove', e => {
   const g = current();
   if (!g) return;
+  movePinch(e);
+  if (pinch) return;
   if (swipe) {
     if (e.pointerId !== swipe.id) return;
     swipe.speed.add(e.clientX, e.timeStamp);
@@ -653,7 +714,7 @@ preview.addEventListener('pointermove', e => {
   const { box } = stageBox();
   const p = localPoint(e);
   if (!drag) {
-    if (sub === 'stickers') preview.classList.toggle('is-grab', hitSticker(g, box, p.x, p.y) >= 0);
+    if (view === 'wrapped') preview.classList.toggle('is-grab', hitSticker(g, box, p.x, p.y) >= 0);
     return;
   }
   if (e.pointerId !== drag.id) return;
@@ -711,6 +772,9 @@ function endDrag(e) {
 }
 preview.addEventListener('pointerup', endDrag);
 preview.addEventListener('pointercancel', endDrag);
+
+preview.addEventListener('pointerup', endPinch);
+preview.addEventListener('pointercancel', endPinch);
 
 // ---------------- keep in sync ----------------
 onImageLoad(() => { if (tab === 'gifts') queueRedraw(); });
