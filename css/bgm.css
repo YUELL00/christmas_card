@@ -1,0 +1,98 @@
+/* Background music (js/fx/bgm.js): a round note button that sits in each screen's top bar,
+   with a tiny arrow badge for the list. The list is a floating panel under the button. */
+.bgm { position:relative; flex:none; width:var(--hit); height:var(--hit); }
+.bgm[data-where="fixed"] { position:fixed; z-index:65; top:var(--top); right:14px; }
+.bgm[data-where="home"] { position:absolute; right:14px; top:0; }
+.bgm[data-where="pill"] { width:40px; height:40px; }
+
+.bgm .bgm-toggle.ui-icon-btn { width:100%; height:100%; color:var(--pick); }
+.bgm:not(.is-on) .bgm-toggle.ui-icon-btn { color:var(--sheet-muted); }
+/* while the music plays: the note bounces to the beat and a soft ring spreads from the button.
+   Paused: both stop (the class goes with audio.paused, see refresh() in bgm.js). */
+.bgm.is-playing .bgm-toggle svg { animation:bgm-note 1.2s ease-in-out infinite; transform-origin:50% 85%; }
+@keyframes bgm-note {
+  0%, 100% { transform:rotate(-9deg) translateY(0) scale(1); }
+  25% { transform:rotate(0) translateY(-2px) scale(1.12); }
+  50% { transform:rotate(9deg) translateY(0) scale(1); }
+  75% { transform:rotate(0) translateY(-2px) scale(1.12); }
+}
+.bgm.is-playing .bgm-toggle::after {
+  content:''; position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  border:1.5px solid var(--pick-line); opacity:0; animation:bgm-ring 2.4s ease-out infinite;
+}
+@keyframes bgm-ring { 0% { transform:scale(.9); opacity:.5; } 70%, 100% { transform:scale(1.5); opacity:0; } }
+
+.bgm-switch {
+  display:flex; align-items:center; justify-content:space-between; width:100%; min-height:46px; padding:0 12px; border:0; background:none; color:inherit;
+  font:var(--fw-bold) var(--fs-md)/1 var(--font-ui); cursor:pointer; -webkit-tap-highlight-color:transparent; border-bottom:1px solid var(--sheet-line);
+}
+.bgm-switch i { position:relative; width:42px; height:25px; border-radius:var(--r-pill); background:#c9d0c8; transition:background var(--dur-fast) ease; }
+.bgm-switch i::after { content:''; position:absolute; top:3px; left:3px; width:19px; height:19px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:left var(--dur-base) var(--ease-out); }
+.bgm-switch[aria-checked="true"] i { background:var(--pick); }
+.bgm-switch[aria-checked="true"] i::after { left:20px; }
+.bgm-panel {
+  position:fixed; z-index:66;
+  width:min(272px, calc(100vw - 24px));
+  max-height:min(360px, 52vh);
+  overflow-y:auto; overscroll-behavior:contain;
+  padding:4px; border-radius:var(--r-lg, 18px);
+  background:var(--sheet-bg); color:var(--ink-900);
+  box-shadow:inset 0 0 0 1px var(--glass-light-line), var(--shadow-2);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  animation:bgm-drop .2s var(--ease-out, ease-out) both;
+}
+.bgm-panel[hidden] { display:none; }
+@keyframes bgm-drop { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+.bgm-list { list-style:none; margin:0; padding:0; }
+.bgm-track {
+  display:flex; align-items:center; gap:9px; width:100%; min-height:42px; padding:0 10px;
+  border:0; border-radius:var(--r-sm); background:transparent; color:inherit; text-align:left; cursor:pointer;
+  font:var(--fw-medium) var(--fs-sm)/1.25 var(--font-ui);
+  -webkit-tap-highlight-color:transparent;
+}
+.bgm-track:active { background:rgba(38,33,28,.06); }
+@media (hover:hover) { .bgm-track:hover { background:rgba(38,33,28,.05); } }
+.bgm-track:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
+.bgm-title { flex:1 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bgm-tag { flex:none; padding:3px 7px; border-radius:var(--r-pill); background:var(--pick-soft); color:var(--pick); font-size:var(--fs-2xs); line-height:1; }
+.bgm-track.is-current { color:var(--pick); font-weight:var(--fw-bold); }
+/* three little bars: only on the current track, moving while it plays */
+.bgm-eq { flex:none; display:inline-flex; align-items:flex-end; gap:2px; width:12px; height:12px; visibility:hidden; }
+.bgm-eq i { display:block; width:3px; height:40%; border-radius:1px; background:currentColor; }
+.bgm-track.is-current .bgm-eq { visibility:visible; }
+.bgm-panel.is-playing .bgm-track.is-current .bgm-eq i { animation:bgm-eq .9s ease-in-out infinite; }
+.bgm-panel.is-playing .bgm-track.is-current .bgm-eq i:nth-child(2) { animation-delay:-.3s; }
+.bgm-panel.is-playing .bgm-track.is-current .bgm-eq i:nth-child(3) { animation-delay:-.6s; }
+@keyframes bgm-eq { 0%, 100% { height:30%; } 50% { height:100%; } }
+
+/* Language switch (js/i18n/lang-button.js): a globe just left of the music button, with the current
+   language as a small badge; the list drops down under it, like the music list. */
+.lang { position:fixed; z-index:65; top:var(--top); left:14px; width:var(--hit); height:var(--hit); }
+.lang[hidden] { display:none; }
+.lang-btn.ui-icon-btn { position:relative; width:100%; height:100%; background:none; box-shadow:none; color:#efe6d2; }
+.lang-badge {
+  position:absolute; right:1px; bottom:3px; min-width:19px; height:16px; padding:0 4px; border-radius:var(--r-xs);
+  background:#22382f; color:#efe6d2; font:var(--fw-bold) 9.5px/16px var(--font-ui); letter-spacing:.02em; text-align:center;
+  box-shadow:0 0 0 1px rgba(239,230,210,.3); pointer-events:none;
+}
+.lang-panel {
+  position:absolute; top:calc(100% + 8px); left:0; z-index:66;
+  width:200px; padding:4px; border-radius:var(--r-lg, 18px);
+  background:var(--sheet-bg); color:var(--ink-900);
+  box-shadow:inset 0 0 0 1px var(--glass-light-line), var(--shadow-2);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+  animation:bgm-drop .2s var(--ease-out, ease-out) both;
+}
+.lang-panel[hidden] { display:none; }
+.lang-item {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:46px; padding:0 12px;
+  border:0; border-radius:var(--r-sm); background:transparent; color:inherit; text-align:left; cursor:pointer;
+  font:var(--fw-medium) var(--fs-md)/1.2 var(--font-ui); -webkit-tap-highlight-color:transparent;
+}
+.lang-item:active { background:rgba(38,33,28,.06); }
+@media (hover:hover) { .lang-item:hover { background:rgba(38,33,28,.05); } }
+.lang-item:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
+.lang-item.is-current { color:var(--pick); font-weight:var(--fw-bold); }
+.lang-item svg { flex:none; }
+/* switching: a soft fade while the page reloads in the new language */
+html.is-relang body { opacity:0; transition:opacity var(--dur-base) ease; }

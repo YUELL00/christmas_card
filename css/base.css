@@ -1,0 +1,55 @@
+/* Page, colour tokens and the two-column app layout. */
+
+:root {
+  --paper: #f8f2e8;
+  --red: #bd3032;
+  --green: #155a45;
+  --gold: #d9a12f;
+  --tree-fit: 1;
+  --cjk-sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --cjk-serif: "Noto Serif SC", "Songti SC", "SimSun", "Noto Serif TC", "Songti TC", serif;
+}
+html { --tree-font: "League Spartan", var(--cjk-sans), sans-serif; }
+html[data-font-style="serif"] { --tree-font: "League Spartan", var(--cjk-serif), serif; }
+html[data-font-style="cute"] { --tree-font: "ZCOOL KuaiLe", "League Spartan", var(--cjk-sans), sans-serif; }
+html[data-font-style="own"][data-font-style] { --tree-font: var(--skin-font); --tree-weight: var(--skin-weight, 900); }
+html[data-tree-bold="off"] { --tree-weight: 500; }
+html[data-cjk-region="traditional"] {
+  --cjk-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Sans SC", sans-serif;
+  --cjk-serif: "Noto Serif TC", "Songti TC", "PMingLiU", "Noto Serif SC", serif;
+}
+* { box-sizing: border-box; }
+html, body { width:100%; min-height:100%; margin:0; }
+html, body { overflow:hidden; overscroll-behavior:none; }      /* no pull-to-refresh in the middle of a drag */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
+button, summary, a { touch-action:manipulation; -webkit-touch-callout:none; }
+button, summary { -webkit-user-select:none; user-select:none; }
+body {
+  height:100vh; height:100svh; height:100dvh;
+  display:block;
+  background:var(--stage-lamp), var(--stage-bg);
+  background-color:var(--stage-base);
+  color:var(--green);
+  font-family:var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+}
+.app-shell {
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) clamp(360px, 29vw, 420px);
+  align-items:stretch;
+  width:100%; height:100dvh;
+  padding:0;
+}
+.stage {
+  position:relative;
+  min-width:0; min-height:0;
+  display:grid; place-items:center;
+  padding:16px 24px;
+  pointer-events:none;
+}
+/* animations are never switched off by the device's reduce-motion setting */
+
+/* the card artwork keeps the tree's own typeface; the interface uses --font-ui */
+.poster, .gc-poster { font-family:var(--tree-font); }

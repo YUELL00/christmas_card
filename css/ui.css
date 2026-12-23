@@ -1,0 +1,83 @@
+/* Shared interface components, built only from tokens.css.
+     .ui-icon-btn   round icon button (44px hit area). Modifiers: .is-glass (over the dark stage),
+                    .is-glass-light (over the card / paper)
+     .ui-pill       a floating capsule that groups icon buttons or short actions
+     .ui-btn        text button. Modifiers: .is-primary, .is-quiet; on the dark stage add .on-dark
+   Icons come from js/ui/icons.js (svg.ui-ico). */
+
+.ui-ico { display:block; flex:none; }
+
+.ui-icon-btn {
+  position:relative;
+  display:inline-grid; place-items:center;
+  width:var(--hit); height:var(--hit);
+  padding:0; border:0; border-radius:50%;
+  background:transparent; color:inherit;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background var(--dur-fast) ease, transform var(--dur-base) var(--ease-spring), opacity var(--dur-fast) ease;
+}
+.ui-icon-btn:active { transform:scale(.9); }
+.ui-icon-btn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.ui-icon-btn[hidden] { display:none; }
+
+.ui-icon-btn.is-glass,
+.ui-pill.is-glass {
+  background:var(--glass-dark);
+  color:var(--cream-on-pine);
+  box-shadow:inset 0 0 0 1px var(--glass-dark-line), var(--shadow-2);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+}
+.ui-icon-btn.is-glass-light,
+.ui-pill.is-glass-light {
+  background:var(--glass-light);
+  color:var(--ink-900);
+  box-shadow:inset 0 0 0 1px var(--glass-light-line), var(--shadow-2);
+  -webkit-backdrop-filter:var(--glass-blur); backdrop-filter:var(--glass-blur);
+}
+
+.ui-pill {
+  display:inline-flex; align-items:center; gap:2px;
+  padding:2px; border-radius:var(--r-pill);
+}
+.ui-pill .ui-icon-btn { width:40px; height:40px; }
+@media (hover:hover) { .ui-pill .ui-icon-btn:hover { background:rgba(255,255,255,.08); } }
+@media (hover:hover) { .ui-pill.is-glass-light .ui-icon-btn:hover { background:rgba(0,0,0,.05); } }
+.ui-pill-sep { width:1px; height:18px; background:currentColor; opacity:.18; }
+
+.ui-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:var(--hit); padding:0 20px;
+  border:0; border-radius:var(--r-pill);
+  background:transparent;
+  color:var(--ink-900);
+  box-shadow:inset 0 0 0 1px rgba(28,38,33,.18);
+  font:var(--fw-medium) var(--fs-md)/1 var(--font-ui); letter-spacing:var(--tracking-ui);
+  cursor:pointer; white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:background var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-base) var(--ease-spring), filter var(--dur-fast) ease;
+}
+.ui-btn:active { transform:scale(.97); }
+.ui-btn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+.ui-btn.is-primary { background:var(--ink-900); color:var(--paper-0); box-shadow:var(--shadow-2); }
+.ui-btn.is-quiet { box-shadow:none; color:var(--ink-500); }
+.ui-btn.on-dark { color:var(--on-stage); box-shadow:inset 0 0 0 1px rgba(var(--on-stage-rgb),.28); }
+.ui-btn.on-dark.is-primary, .ui-btn.is-go { background:var(--go-bg); color:var(--go-fg); box-shadow:var(--go-shadow); }
+@media (hover:hover) { .ui-btn.is-go:hover { filter:brightness(1.1); } }
+.ui-btn.on-dark.is-quiet { box-shadow:none; color:rgba(var(--on-stage-rgb),.7); }
+.ui-btn:disabled { opacity:.4; cursor:default; }
+
+@media (hover:hover) {
+  .ui-btn:not(.is-primary):hover { background:rgba(28,38,33,.05); }
+  .ui-btn.on-dark:not(.is-primary):hover { background:rgba(var(--on-stage-rgb),.08); }
+  .ui-btn.is-primary:hover { filter:brightness(1.08); }
+}
+
+/* the line under the chosen one, and the ring that travels to a new choice (js/ui/mark.js) */
+.slide-mark { position:absolute; left:0; height:1.5px; border-radius:2px; background:var(--pick-line); pointer-events:none; transition:transform var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out), opacity var(--dur-base) ease; }
+.fly-ring { position:fixed; z-index:36; box-sizing:border-box; border:1.25px solid var(--pick-line); pointer-events:none; transform-origin:0 0; }
+.is-ringing { box-shadow:none !important; }
+
+/* pressed: everything that can be pressed gives way like a stack of paper, down at once and slowly up again */
+:is(.ui-btn, .gcv-btn, .home-make, .home-shuffle, .wish-banner, .wish-own, .xsheet-btn, .share-native, .share-btn, .gcv-dialog-btn, .unwrap-next, .unwrap-done, .tool-btn, .drawer-done, .chip, .gift-cat, .face-tab, .seg button, .reward-cta) { transition-property:transform, filter, background-color, color, box-shadow, opacity; transition-duration:var(--dur-base); transition-timing-function:var(--ease-out); }
+:is(.ui-btn, .gcv-btn, .home-make, .home-shuffle, .wish-banner, .wish-own, .xsheet-btn, .share-native, .share-btn, .gcv-dialog-btn, .unwrap-next, .unwrap-done, .tool-btn, .drawer-done, .chip, .gift-cat, .face-tab, .seg button, .reward-cta):active { transform:translateY(1.5px) scale(.98); filter:brightness(.95); transition-duration:.07s; }

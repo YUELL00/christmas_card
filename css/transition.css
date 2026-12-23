@@ -1,0 +1,38 @@
+/* Screen changes (js/ui/transition.js, js/editor/turn.js). One screen gives way to the next in the same
+   light: a plain cross-fade, the new one settling by a hair. What is on both (a card) travels. */
+::view-transition-group(*) { animation-duration:.56s; animation-timing-function:var(--ease-in-out); }
+html[data-vt] ::view-transition-old(root) { animation:vt-old .36s ease both; }
+html[data-vt] ::view-transition-new(root) { animation:vt-new .5s var(--ease-out) both; }
+html[data-vt="back"] ::view-transition-new(root) { animation-name:vt-new-back; }
+@keyframes vt-old { to { opacity:0; } }
+@keyframes vt-new { from { opacity:0; transform:scale(.985); } }
+@keyframes vt-new-back { from { opacity:0; transform:scale(1.015); } }
+
+/* the card itself flies between the two screens, cross-fading its two pictures on the way */
+::view-transition-old(hero), ::view-transition-new(hero) { animation-duration:.56s; height:100%; object-fit:fill; }
+
+/* 完成: the day turns to night. The card is a picture of its own above both (.turn), so the old stage
+   is simply left out */
+html[data-vt="dusk"] ::view-transition-old(root) { animation:vt-old .95s ease-in-out both; }
+html[data-vt="dusk"] ::view-transition-new(root) { animation:none; }
+::view-transition-group(gone), ::view-transition-old(gone), ::view-transition-new(gone) { display:none; animation:none; }
+::view-transition-group(turn) { animation:none; z-index:2; }
+::view-transition-old(turn), ::view-transition-new(turn) { animation:none; }
+
+/* the picture of the card that moves from one stop to the next */
+.turn { position:fixed; inset:0; z-index:20; overflow:hidden; pointer-events:none; perspective:2200px; }
+.turn.is-over { z-index:59; view-transition-name:turn; }
+.turn > .turn-page, .turn > .turn-cover { position:absolute; left:0; top:0; right:auto; bottom:auto; width:var(--pw); height:var(--ph); will-change:transform; }
+.turn > .turn-cover { transform-style:preserve-3d; }
+.turn .gc-face { box-shadow:0 22px 44px rgba(54,39,22,.24), 0 4px 10px rgba(54,39,22,.14); }
+.turn .lp-gift { transition:none; }
+.turn-gift { position:absolute; will-change:transform; }
+/* meanwhile: the artwork underneath is already in place, and unseen until the picture has arrived */
+.app-shell.is-turning :is(.stage, .poster, .gift-stage, .card-stage, .cp-book, .cp-cover) { transition:none !important; }
+.app-shell.is-turning:not(.is-result-mode) :is(.stage > .poster, .gift-stage, .card-stage) { scale:1 !important; }
+.app-shell.is-turning-away :is(.stage > .poster, .gift-preview, .card-preview) { opacity:0 !important; }
+.is-arriving .card-view :is(.gc, .gcv-top, .gcv-foot) { opacity:0 !important; animation:none !important; }
+
+/* the gift screen fades away instead of vanishing */
+.unwrap.is-leaving { animation:unwrap-out .26s ease both; pointer-events:none; }
+@keyframes unwrap-out { to { opacity:0; } }

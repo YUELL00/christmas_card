@@ -1,0 +1,68 @@
+/* Kraft-paper strips that cover the tree and peel off. */
+
+.row-copy { position:relative; z-index:1; display:block; width:100%; }
+.tree-row > .row-copy { transform:scaleY(var(--tall, 1)); }      /* one tree, four sides: tree/sides.js */
+
+/* A sticker = transparent hit target + two paper faces (still-attached part, peeled flap).
+   Torn ends come from a per-strip outline used as clip-path (reveal/strips.js, peel.js). */
+.paper-sticker {
+  --texture-x:0px;
+  --texture-y:0px;
+  position:absolute;
+  display:block;
+  box-sizing:border-box;
+  margin:0; padding:0; border:0;
+  background:none;
+  appearance:none;
+  overflow:visible;
+  pointer-events:auto;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.paper-sticker[data-removing="true"] { pointer-events:none; }
+.paper-sticker.is-dragging { cursor:grabbing; }
+.paper-sticker:focus-visible { outline:2px solid #bd8730; outline-offset:3px; }
+.paper-face {
+  position:absolute;
+  inset:0;
+  box-sizing:border-box;
+  border:0;
+  border-radius:1px;
+  overflow:hidden;
+  pointer-events:none;
+  background-color:#b98c60;
+  background-image:
+    url("../assets/paper-texture.webp"),
+    linear-gradient(100deg,rgba(91,59,34,.10),rgba(246,222,188,.07) 48%,rgba(76,49,28,.12));
+  background-repeat:repeat,no-repeat;
+  background-size:320px 320px,100% 100%;
+  background-position:var(--texture-x) var(--texture-y),center;
+  background-blend-mode:normal,multiply;
+  transform-origin:0 0;
+}
+/* each strip a slightly different piece of paper (cheap overlays, no filters: strips must stay
+   fast to drag on phones) */
+.paper-face.is-remain::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(rgba(255,244,226,var(--paper-light, 0)), rgba(255,244,226,var(--paper-light, 0))),
+             linear-gradient(rgba(40,22,8,var(--paper-dark, 0)), rgba(40,22,8,var(--paper-dark, 0)));
+}
+/* Matte paper fibres only. */
+.paper-face::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.62;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 5px, rgba(66,42,24,.12) 5px 5.6px, transparent 5.6px 9px),
+    repeating-linear-gradient(178deg, rgba(255,246,225,.09) 0 .6px, transparent .6px 5px),
+    radial-gradient(ellipse at 14% 48%, rgba(74,47,25,.11), transparent 38%),
+    radial-gradient(ellipse at 86% 54%, rgba(255,247,225,.08), transparent 42%);
+  mix-blend-mode:multiply;
+}
+/* The flap is the back of the paper: a touch lighter, mirrored over the fold line. */
+.paper-face.is-flap { filter:brightness(1.13) saturate(.9); display:none; border-color:rgba(91,60,34,.25); }

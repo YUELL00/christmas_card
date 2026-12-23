@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e7ebe1" />
+  <title>圣诞贺卡 · 亲手撕开的惊喜</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=ZCOOL+KuaiLe&family=Great+Vibes&family=Gochi+Hand&family=Noto+Sans+SC:wght@500;700;800;900&family=Noto+Sans+TC:wght@500;700;800;900&family=Noto+Serif+SC:wght@500;700;800;900&family=Noto+Serif+TC:wght@500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="build/656e1f33/app.css" />
+</head>
+<body>
+  <!-- If the page cannot start on some phone, it says so instead of staying empty: one fresh reload by
+       itself, then a button and the reason (a screenshot of it says what is wrong). -->
+  <script>
+  (function () {
+    var said = false;
+    function fail(why) {
+      if (window.__ready || said) return;
+      said = true;
+      try { if (!sessionStorage.getItem('ct.retry')) { sessionStorage.setItem('ct.retry', '1'); location.replace(location.pathname + '?r=' + Date.now() + location.hash); return; } } catch (e) {}
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;background:#0c1a17;color:#efe6d2;font:16px/1.6 system-ui,sans-serif;text-align:center';
+      d.innerHTML = '<b style="font-size:19px">没有打开成功 · Could not open</b><button style="border:0;border-radius:99px;padding:13px 30px;background:#efe6d2;color:#1d3a30;font:600 16px system-ui">再试一次 · Try again</button><small style="opacity:.6;word-break:break-word;max-width:34em"></small>';
+      d.lastChild.textContent = why + ' | ' + navigator.userAgent;
+      d.children[1].onclick = function () { location.replace(location.pathname + '?r=' + Date.now() + location.hash); };
+      document.body.appendChild(d);
+    }
+    addEventListener('error', function (e) {
+      if (e.target && e.target.tagName === 'SCRIPT') fail('script ' + e.target.src);
+      else if (e.message) setTimeout(function () { fail(e.message + ' ' + (e.filename || '') + ':' + (e.lineno || '')); }, 3000);   // (unless it starts all the same)
+    }, true);
+    addEventListener('unhandledrejection', function (e) { setTimeout(function () { fail(String(e.reason && (e.reason.stack || e.reason))); }, 3000); });
+    setTimeout(function () { fail('timeout'); }, 25000);
+    setTimeout(function () { if (window.__ready) try { sessionStorage.removeItem('ct.retry'); } catch (e) {} }, 8000);
+  })();
+  </script>
+  <div class="app-shell">
+    <div class="stage" id="stage">
+      <div class="stage-brand" aria-hidden="true"><b>Merry Christmas</b><span data-i18n="stage.tagline">做一张会被亲手撕开的圣诞贺卡</span></div>
+      <main class="poster" id="poster" aria-label="Christmas typography greeting card">
+    <svg class="ornament-layer" viewBox="0 0 1000 1777" preserveAspectRatio="none" aria-hidden="true">
+      <!-- A painted page like the letter beside it, made with js/card/scene.js: warm paper, a red and gold frame,
+           a red bow with bells across one corner and snowy holly in the other, gold sparkles, a warm light behind
+           the star, and soft snow at the foot where a little tree and a snowman stand. The tree is the picture. -->
+      <defs><radialGradient id="tpGlow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".42"/><stop offset=".5" stop-color="#ffe2a8" stop-opacity=".16"/><stop offset="1" stop-color="#ffe2a8" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="500" cy="300" r="300" fill="url(#tpGlow)"/>
+      <svg x="38" y="1340" width="924" height="400" viewBox="0 0 924 400" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="tp1-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6ee"/><stop offset=".4" stop-color="#eef1f3"/><stop offset="1" stop-color="#f7f6f2"/></linearGradient>
+    <linearGradient id="tp1-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6ecf2"/><stop offset=".22" stop-color="#fbfbf8"/><stop offset="1" stop-color="#fffdf8"/></linearGradient>
+    <filter id="tp1-paint" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".02 .05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+    <linearGradient id="tp1-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="tp1-in"><rect width="924" height="400" fill="url(#tp1-fade)"/></mask>
+  </defs>
+  <g mask="url(#tp1-in)">
+    <g filter="url(#tp1-paint)">
+      <path d="M0 400L0 168L0 139.5L38.5 134L77 134.6L115.5 139.4L154 145.7L192.5 151.2L231 155.3L269.5 158.9L308 164L346.5 172.1L385 182.9L423.5 194.6L462 203.9L500.5 207.8L539 204.6L577.5 195.1L616 181.8L654.5 168.5L693 158L731.5 151.6L770 148.5L808.5 146.9L847 144.9L885.5 142L924 139.2L924 400Z" fill="url(#tp1-back)"/>
+      <path d="M0 400L0 248L0 234.1L38.5 238.2L77 241.5L115.5 244.2L154 246.9L192.5 250.1L231 254.4L269.5 259.8L308 265.9L346.5 272.2L385 277.5L423.5 281L462 281.8L500.5 279.6L539 274.4L577.5 266.8L616 257.9L654.5 248.9L693 240.7L731.5 234.3L770 230L808.5 227.7L847 226.9L885.5 226.9L924 227.1L924 400Z" fill="url(#tp1-front)"/>
+      <path d="M0 400L0 248L0 234.1L38.5 238.2L77 241.5L115.5 244.2L154 246.9L192.5 250.1L231 254.4L269.5 259.8L308 265.9L346.5 272.2L385 277.5L423.5 281L462 281.8L500.5 279.6L539 274.4L577.5 266.8L616 257.9L654.5 248.9L693 240.7L731.5 234.3L770 230L808.5 227.7L847 226.9L885.5 226.9L924 227.1L924 400Z" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>
+    </g>
+    <circle cx="637.4" cy="343.6" r="1.2" fill="#f3d58a" opacity="0.5"/><circle cx="547.2" cy="335.2" r="1.6" fill="#f3d58a" opacity="0.6"/><circle cx="720.6" cy="338.5" r="2" fill="#ffffff" opacity="0.7"/><circle cx="277.6" cy="363.4" r="1.3" fill="#f3d58a" opacity="0.9"/><circle cx="234.3" cy="223" r="2.2" fill="#ffffff" opacity="0.6"/><circle cx="113.9" cy="295.2" r="2.6" fill="#ffffff" opacity="0.5"/><circle cx="784.1" cy="270.7" r="1.5" fill="#f3d58a" opacity="0.6"/><circle cx="356.8" cy="254.8" r="2.4" fill="#f3d58a" opacity="0.9"/><circle cx="472.7" cy="348.8" r="2" fill="#ffffff" opacity="0.8"/><circle cx="533.7" cy="270.4" r="2.2" fill="#f3d58a" opacity="0.5"/><circle cx="861.2" cy="274.6" r="1.4" fill="#f3d58a" opacity="0.6"/><circle cx="161.9" cy="353.4" r="1.3" fill="#f3d58a" opacity="0.5"/><circle cx="324.4" cy="341.4" r="1.4" fill="#f3d58a" opacity="0.5"/><circle cx="73.9" cy="337.6" r="1.7" fill="#ffffff" opacity="1"/><circle cx="45.8" cy="337.6" r="2.5" fill="#ffffff" opacity="0.8"/><circle cx="791.4" cy="355.5" r="1.8" fill="#f3d58a" opacity="0.9"/><circle cx="499.1" cy="237.6" r="1.3" fill="#ffffff" opacity="0.6"/><circle cx="232.9" cy="342.7" r="1" fill="#ffffff" opacity="0.7"/><circle cx="744.4" cy="322.9" r="1.5" fill="#ffffff" opacity="0.6"/><circle cx="884.2" cy="272.2" r="2.1" fill="#f3d58a" opacity="0.6"/><circle cx="724" cy="369.1" r="1.9" fill="#ffffff" opacity="0.7"/><circle cx="372.4" cy="228.3" r="1.6" fill="#f3d58a" opacity="0.7"/><circle cx="708.5" cy="228.3" r="2.3" fill="#ffffff" opacity="0.8"/><circle cx="764" cy="253.6" r="1.9" fill="#ffffff" opacity="0.7"/><circle cx="613" cy="260.7" r="2" fill="#ffffff" opacity="0.6"/><circle cx="909.8" cy="322.9" r="1.6" fill="#f3d58a" opacity="0.5"/>
+  </g>
+</svg>
+      
+  <g class="page-frame"><rect x="38" y="38" width="924" height="1701" rx="8" fill="none" stroke="#a3343a" stroke-opacity=".85" stroke-width="3.2"/>
+  <path d="M86 56H914A30 30 0 0 0 944 86V1691A30 30 0 0 0 914 1721H86A30 30 0 0 0 56 1691V86A30 30 0 0 0 86 56Z" fill="none" stroke="#c19a4a" stroke-width="1.8"/>
+  <g fill="#c19a4a"><path d="M56 45L59.08 52.92L67 56L59.08 59.08L56 67L52.92 59.08L45 56L52.92 52.92Z"/><path d="M944 45L947.08 52.92L955 56L947.08 59.08L944 67L940.92 59.08L933 56L940.92 52.92Z"/><path d="M56 1710L59.08 1717.92L67 1721L59.08 1724.08L56 1732L52.92 1724.08L45 1721L52.92 1717.92Z"/><path d="M944 1710L947.08 1717.92L955 1721L947.08 1724.08L944 1732L940.92 1724.08L933 1721L940.92 1717.92Z"/></g></g>
+
+      <g><path d="M812 364C813.92 378.08 813.92 378.08 828 380C813.92 381.92 813.92 381.92 812 396C810.08 381.92 810.08 381.92 796 380C810.08 378.08 810.08 378.08 812 364Z" fill="#d6aa4a" opacity="0.8"/><path d="M176 548C177.44 558.56 177.44 558.56 188 560C177.44 561.44 177.44 561.44 176 572C174.56 561.44 174.56 561.44 164 560C174.56 558.56 174.56 558.56 176 548Z" fill="#d6aa4a" opacity="0.7"/><path d="M860 806C861.68 818.32 861.68 818.32 874 820C861.68 821.68 861.68 821.68 860 834C858.32 821.68 858.32 821.68 846 820C858.32 818.32 858.32 818.32 860 806Z" fill="#d6aa4a" opacity="0.7"/><path d="M140 992C142.16 1007.84 142.16 1007.84 158 1010C142.16 1012.16 142.16 1012.16 140 1028C137.84 1012.16 137.84 1012.16 122 1010C137.84 1007.84 137.84 1007.84 140 992Z" fill="#d6aa4a" opacity="0.65"/><path d="M850 1140C851.2 1148.8 851.2 1148.8 860 1150C851.2 1151.2 851.2 1151.2 850 1160C848.8 1151.2 848.8 1151.2 840 1150C848.8 1148.8 848.8 1148.8 850 1140Z" fill="#d6aa4a" opacity="0.6"/><path d="M230 291C231.08 298.92 231.08 298.92 239 300C231.08 301.08 231.08 301.08 230 309C228.92 301.08 228.92 301.08 221 300C228.92 298.92 228.92 298.92 230 291Z" fill="#d6aa4a" opacity="0.6"/><path d="M770 612C770.96 619.04 770.96 619.04 778 620C770.96 620.96 770.96 620.96 770 628C769.04 620.96 769.04 620.96 762 620C769.04 619.04 769.04 619.04 770 612Z" fill="#d6aa4a" opacity="0.55"/><path d="M120 753C120.84 759.16 120.84 759.16 127 760C120.84 760.84 120.84 760.84 120 767C119.16 760.84 119.16 760.84 113 760C119.16 759.16 119.16 759.16 120 753Z" fill="#d6aa4a" opacity="0.5"/></g>
+      <image href="assets/art/tree2.webp" x="62" y="1318" width="196" height="330"/>
+      <image href="assets/art/snowman2.webp" x="770" y="1462" width="150" height="182"/>
+      <g class="page-top"><image href="assets/art/holly-cluster8.webp" x="-978" y="26" width="236" height="150" transform="scale(-1 1)"/>
+      <image href="assets/art/ribbon.webp" x="-30" y="58" width="380" height="134" transform="rotate(-36 160 125)"/></g>
+      <text x="508" y="1650" text-anchor="middle" font-family="'Great Vibes', 'Brush Script MT', cursive" font-size="80" fill="#9e2a2f">Merry Christmas</text>
+      <g fill="#c19a4a" stroke="#c19a4a"><path d="M368 1688H478M538 1688H648" fill="none" stroke-width="1.6" opacity=".75"/><path d="M508 1677l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" stroke="none"/></g>
+    </svg>
+
+    <section class="composition" id="composition" aria-label="Christmas wishes arranged as a tree">
+      <svg class="top-star" viewBox="12 14 136 136" aria-label="Gold star" role="img">
+        <!-- a star of folded gold foil, ten facets lit from the upper left; the same list is in js/share/story.js -->
+        <g stroke-width="1.4" stroke-linejoin="round"><path d="M80 86L80.0 20.0L100.2 58.2Z" fill="#d79d36" stroke="#d79d36"/><path d="M80 86L100.2 58.2L142.8 65.6Z" fill="#f2cb71" stroke="#f2cb71"/><path d="M80 86L142.8 65.6L112.6 96.6Z" fill="#c18627" stroke="#c18627"/><path d="M80 86L112.6 96.6L118.8 139.4Z" fill="#ebba4f" stroke="#ebba4f"/><path d="M80 86L118.8 139.4L80.0 120.3Z" fill="#b77b21" stroke="#b77b21"/><path d="M80 86L80.0 120.3L41.2 139.4Z" fill="#eec25f" stroke="#eec25f"/><path d="M80 86L41.2 139.4L47.4 96.6Z" fill="#c78c2b" stroke="#c78c2b"/><path d="M80 86L47.4 96.6L17.2 65.6Z" fill="#f8d88b" stroke="#f8d88b"/><path d="M80 86L17.2 65.6L59.8 58.2Z" fill="#daa138" stroke="#daa138"/><path d="M80 86L59.8 58.2L80.0 20.0Z" fill="#fade96" stroke="#fade96"/></g>
+      </svg>
+
+      <div class="rows" id="rows" aria-live="polite"></div>
+      <div class="tree-trunk" id="treeTrunk" aria-label="圣诞树树干" data-i18n-attr="aria-label:a11y.treeTrunk"></div>
+
+      <svg class="bottom-star" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4C57 35 65 43 96 50C65 57 57 65 50 96C43 65 35 57 4 50C35 43 43 35 50 4Z" fill="#d9a12f"/>
+      </svg>
+    </section>
+        <div class="tear-hint" id="tearHint" hidden data-i18n="ui.tearHint">按住任意纸片，向左或向右拖动撕开</div>
+        <div class="reveal-complete" id="revealComplete" hidden><span class="reveal-title" id="revealTitle">圣诞惊喜已揭晓！</span><span class="reveal-from" id="revealFrom" hidden></span><span class="reveal-cta">点我领取 2027 关键词</span></div>
+        <div class="gift-pile" id="giftPile" role="group" aria-label="树下的礼物" data-i18n-attr="aria-label:a11y.giftPile"></div>
+        <canvas class="morph-canvas" id="morphCanvas" aria-hidden="true"></canvas>
+        <!-- Swipe the text tree up: its glyphs scatter into particles that settle into this QR. -->
+        <div class="share-face" id="shareFace" role="group" aria-label="分享这张贺卡" inert data-i18n-attr="aria-label:a11y.shareFace">
+          <p class="share-face-title" data-i18n="ui.shareFaceTitle">扫码打开，亲手撕开你的圣诞惊喜</p>
+          <div class="share-face-qr">
+            <canvas id="shareView" width="1080" height="1920" aria-label="贺卡分享图" data-i18n-attr="aria-label:share.previewAlt"></canvas>
+            <span class="share-loading" aria-hidden="true" data-i18n="share.qrLoading">正在生成二维码…</span>
+          </div>
+          <div class="share-actions">
+            <button class="share-btn is-light" id="copyLink" type="button" data-i18n="share.copy">复制链接</button>
+            <button class="share-btn is-light" id="saveQr" type="button" data-i18n="share.saveImage">保存图片</button>
+            <button class="share-native" id="nativeShare" type="button"><svg class="ui-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4.5M7.8 8.5L12 4.3l4.2 4.2"/><path d="M5 12.5v5.2A1.8 1.8 0 006.8 19.5h10.4a1.8 1.8 0 001.8-1.8v-5.2"/></svg><span data-i18n="share.nativeBtn">分享给朋友</span></button>
+          </div>
+          <p class="share-warn" id="shareWarn" hidden></p>
+          <input class="share-link-hidden" id="shareLink" type="text" readonly tabindex="-1" aria-hidden="true" />
+        </div>
+        <button class="swipe-hint" id="swipeHint" type="button" aria-label="上滑把圣诞树翻成分享二维码"><span class="swipe-chev" aria-hidden="true"></span><span class="swipe-text">上滑分享</span></button>
+      </main>
+      <section class="gift-stage" id="giftStage" aria-label="礼物预览" data-i18n-attr="aria-label:a11y.giftStage">
+        <canvas class="gift-preview" id="giftPreview" aria-label="礼物预览：按住贴纸拖动，点一下转角度，拖出礼物就撕掉" data-i18n-attr="aria-label:a11y.giftPreview"></canvas>
+        <div class="gift-stage-foot">
+          <p class="gift-stage-hint" id="giftStageHint"></p>
+          <div class="gift-slots" id="giftSlots" role="listbox" aria-label="礼物" data-i18n-attr="aria-label:a11y.giftSlots"></div>
+        </div>
+      </section>
+      <section class="card-stage" id="cardStage" aria-label="贺卡预览" data-i18n-attr="aria-label:a11y.cardStage">
+        <div class="card-preview" id="cardPreview">
+          <div class="cp-book" id="cardPreviewFlip" role="button" tabindex="0" aria-label="点一下翻开或合上贺卡" data-i18n-attr="aria-label:a11y.cardPreviewFlip">
+            <div class="cp-inside" id="cardPreviewInside"></div>
+            <div class="cp-cover">
+              <div class="cp-face is-front" id="cardPreviewFront"></div>
+              <div class="cp-face is-back cp-snap" id="cardPreviewBack"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cover-dots" id="coverDots" aria-hidden="true"></div>
+      </section>
+      <div class="result-toolbar" id="resultToolbar" aria-label="揭晓结果控制" data-i18n-attr="aria-label:a11y.resultToolbar">
+        <div class="ui-pill is-glass-light" id="resultTools"></div>
+      </div>
+    </div>
+
+    <div class="editor-topbar" id="editorTopbar">
+      <button type="button" class="ui-icon-btn is-glass-light" id="editorBack" data-i18n-attr="aria-label:a11y.editorBack;title:a11y.editorBack"></button>
+      <p class="reply-banner" id="replyBanner" hidden><span data-i18n="reply.bannerPre">给 </span><b id="replyName">TA</b><span data-i18n="reply.bannerPost"> 的回礼</span></p>
+      <button type="button" class="ui-btn done-early" id="doneEarly" data-i18n="editor.done">完成</button>
+    </div>
+    <!-- The editor has four stops (封面 → 圣诞树 → 礼物 → 信) and, at each stop, two states:
+         look  the artwork, this stop's tools, the four stops and 下一步
+         edit  one tool's options in the drawer; everything else steps back  (js/editor/shell.js) -->
+    <aside class="editor-panel" id="editorPanel" aria-label="贺卡编辑面板" data-mode="look" data-i18n-attr="aria-label:a11y.editorPanel">
+      <div class="look-bar" id="lookBar">
+        <div class="tool-row" id="toolRow" role="toolbar" data-i18n-attr="aria-label:a11y.toolRow"></div>
+        <!-- the four stops as small pictures (the names are only read aloud); drawn here so they look the same on every phone -->
+        <nav class="step-nav" aria-label="编辑步骤" data-i18n-attr="aria-label:a11y.stepNav">
+          <button class="step" id="tabCover" type="button" aria-label="封面" data-i18n-attr="aria-label:step.cover;title:step.cover"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3.500h15.500a2 2 0 0 1 2 2v21a2 2 0 0 1-2 2H9z" fill="var(--step-cv, #17473a)"/><path d="M9 3.500 5.500 5.300v21.400L9 28.500z" fill="#efe0c2"/><rect x="11.200" y="5.800" width="13" height="20.400" rx=".8" fill="none" stroke="#e2bd6b" stroke-width=".8"/><circle cx="17.700" cy="13.800" r="3.700" fill="none" stroke="#e8c675" stroke-width="1.700" stroke-dasharray="1.500 .55"/><path d="M17.700 17.200l-2 2.600M17.700 17.200l2 2.600" stroke="#d8494a" stroke-width="1.300" stroke-linecap="round"/><path d="M14.700 22.800h6" stroke="#e8c675" stroke-width="1" stroke-linecap="round"/></svg></button>
+          <button class="step" id="tabTree" type="button" aria-label="圣诞树" data-i18n-attr="aria-label:step.tree;title:step.tree"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14 25h4v4h-4z" fill="#8a5a34"/><path d="M16 14.500 26 26H6z" fill="#1c6147"/><path d="M16 9.500l8 10H8z" fill="#257a58"/><path d="M16 5l6 8.500H10z" fill="#329269"/><path d="M16 1.600l1.150 2.400 2.600.350-1.900 1.800.470 2.600L16 7.500l-2.320 1.250.470-2.600-1.900-1.800 2.600-.350z" fill="#f0bd4a"/><g fill="#e04a47"><circle cx="13.300" cy="17" r="1.250"/><circle cx="20.500" cy="23" r="1.250"/></g><g fill="#f4cf76"><circle cx="18.300" cy="18" r="1.100"/><circle cx="12" cy="23.300" r="1.100"/><circle cx="17" cy="11.700" r="1"/></g></svg></button>
+          <button class="step" id="tabGifts" type="button" aria-label="礼物" data-i18n-attr="aria-label:step.gifts;title:step.gifts"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.500 14h21v13a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 27z" fill="#c5353a"/><rect x="4" y="9.800" width="24" height="5.700" rx="1.300" fill="#db4a4a"/><path d="M13.800 9.800h4.400v18.700h-4.400z" fill="#f0c460"/><path d="M16 9.600C11 10.300 7.300 8.800 8 5.800c.600-2.700 5.800-2.300 8 3.800zM16 9.600c5 .7 8.700-.8 8-3.800-.600-2.700-5.800-2.300-8 3.800z" fill="#f4cf76" stroke="#d79f35" stroke-width=".9" stroke-linejoin="round"/><circle cx="16" cy="9.300" r="1.700" fill="#e5ae42"/></svg></button>
+          <button class="step" id="tabLetter" type="button" aria-label="信" data-i18n-attr="aria-label:step.letter;title:step.letter"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.500" y="7" width="25" height="18.500" rx="1.800" fill="#fff7e6" stroke="#d8b87c" stroke-width="1"/><path d="M4.300 24.700 13 16.300M27.700 24.700 19 16.300" stroke="#e2c794" stroke-width="1" fill="none"/><path d="M4.200 7.700 14.600 17.300a2 2 0 0 0 2.800 0L27.800 7.700" fill="#fdebc8" stroke="#d8b87c" stroke-width="1" stroke-linejoin="round"/><path d="M16 21.300c-3.300-2.100-4.300-3.600-4.300-5.100a2.250 2.250 0 0 1 4.300-1 2.250 2.250 0 0 1 4.300 1c0 1.500-1 3-4.300 5.100z" fill="#d23c40"/></svg></button>
+          <button type="button" class="ui-btn is-go step-next" id="stepNext" data-i18n="editor.next">下一步</button>
+          <button type="button" class="ui-btn is-go step-next" id="generateResult" hidden></button>
+        </nav>
+      </div>
+
+      <div class="tool-drawer" id="toolDrawer">
+        <header class="drawer-head" id="drawerHead">
+          <div class="drawer-tabs" id="drawerTabs" role="tablist"></div>
+          <button type="button" class="drawer-done" id="drawerDone" data-i18n-attr="aria-label:a11y.toolDone"></button>
+        </header>
+        <div class="panel-body" id="panelBody">
+
+          <div class="panel-pane" id="coverPane">
+            <section class="tool" data-tool="content">
+              <div class="content-grid" id="contentGrid" role="group"></div>
+            </section>
+            <section class="tool" data-tool="style">
+              <div class="style-grid" id="styleGrid" role="group"></div>
+            </section>
+            <section class="tool" data-tool="design">
+              <div class="cover-grid" id="coverGrid" role="listbox" aria-label="贺卡封面" data-i18n-attr="aria-label:a11y.coverGrid"></div>
+              <div class="ed-foot is-center"><button class="gift-link" id="restartEditor" type="button" data-i18n="ui.restartEditor">重新开始</button></div>
+            </section>
+            <section class="tool" data-tool="to">
+              <input class="big-input" id="toName" type="text" maxlength="12" placeholder="例如：阿明" autocomplete="off" enterkeyhint="done" aria-label="收件人" data-i18n-attr="placeholder:a11y.toName.placeholder;aria-label:card.toLabel">
+            </section>
+          </div>
+
+          <div class="panel-pane" id="treePane">
+            <section class="tool" data-tool="words">
+              <div class="template-chips no-type" id="templateChips" role="group" aria-label="文案款式" data-i18n-attr="aria-label:a11y.templateChips"></div>
+              <button type="button" class="write-own no-type" id="writeOwn"></button>
+              <textarea class="content-editor" id="contentEditor" spellcheck="false">HO HO HO
+圣诞快乐
+你的礼物
+已经在路上
+真的
+只是还没
+出发
+明年到</textarea>
+              <div class="ed-foot words-foot"><span class="ed-note"><span data-i18n="ui.edNote">每行一层，最后一行是树干</span><output class="row-count" id="rowCount" aria-live="polite" hidden></output></span><button class="gift-link" id="resetContent" type="button" data-i18n="ui.resetContent">恢复默认</button></div>
+              <details class="ed-more no-type" id="moreFaces">
+                <summary data-i18n="tree.moreFaces">四面写不同的话</summary>
+                <div class="ed-more-body face-row">
+                  <div class="face-tabs" id="faceTabs" role="group"></div>
+                  <button type="button" class="face-follow" id="faceFollow" hidden></button>
+                </div>
+              </details>
+            </section>
+            <section class="tool" data-tool="page">
+              <div class="cover-grid" id="pageGrid" role="listbox" aria-label="内页" data-i18n-attr="aria-label:tool.page"></div>
+            </section>
+            <section class="tool" data-tool="color">
+              <div class="palette-chips" id="paletteChips" role="listbox" aria-label="色卡" data-i18n-attr="aria-label:a11y.palettes"></div>
+              <span id="paletteName" hidden></span>
+              <details class="ed-more" id="moreColor">
+                <summary data-i18n="tree.moreColor">逐个调色</summary>
+                <div class="ed-more-body">
+                  <div class="tree-colors" id="treeColors"></div>
+                  <div class="color-toggle-grid">
+              <button class="color-toggle-button" id="chineseColorToggle" type="button" aria-pressed="true">
+                <span data-i18n="tree.groupColorZh">中文组词分色</span><span class="toggle-state" id="chineseColorState">开启</span>
+              </button>
+              <button class="color-toggle-button" id="englishColorToggle" type="button" aria-pressed="true">
+                <span data-i18n="tree.groupColorEn">英文组词分色</span><span class="toggle-state" id="englishColorState">开启</span>
+              </button>
+            </div>
+
+                </div>
+              </details>
+            </section>
+            <section class="tool" data-tool="shape">
+              <div class="seg" id="fontSeg" role="radiogroup" data-i18n-attr="aria-label:tree.fontStyle"></div>
+              <div class="ed-pair">
+                <div class="seg" id="regionSeg" role="radiogroup" data-i18n-attr="aria-label:tree.cjkRegion"></div>
+                <button class="color-toggle-button" id="boldToggle" type="button" aria-pressed="true"><span data-i18n="tree.bold">粗体</span><span class="toggle-state" id="boldState">开启</span></button>
+              </div>
+              <select id="fontStyle" hidden>
+                <option value="own" data-i18n="tree.fontOwn">风格字</option>
+                <option value="modern" data-i18n="tree.fontModern">现代黑体</option>
+                <option value="serif" data-i18n="tree.fontSerif">优雅宋体</option>
+                <option value="cute" data-i18n="tree.fontCute">圆润可爱</option>
+              </select>
+              <select id="cjkRegion" hidden>
+                <option value="simplified" data-i18n="tree.simplified">简体</option>
+                <option value="traditional" data-i18n="tree.traditional">繁体</option>
+              </select>
+              <details class="ed-more" id="moreShape">
+                <summary data-i18n="tree.moreShape">微调形状和间距</summary>
+                <div class="ed-more-body">
+            <div class="control-group">
+              <div class="control-head"><label for="boxW" data-i18n="tree.boxW">圣诞树的宽度</label><output id="boxWValue" for="boxW">100%</output></div>
+              <input id="boxW" type="range" min="60" max="130" step="1" value="100" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="boxH" data-i18n="tree.boxH">圣诞树的高度</label><output id="boxHValue" for="boxH">100%</output></div>
+              <input id="boxH" type="range" min="60" max="130" step="1" value="100" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="letterSpacing" data-i18n="tree.letterSpacing">字距</label><output id="letterSpacingValue" for="letterSpacing">-0.038 em</output></div>
+              <input id="letterSpacing" type="range" min="-0.10" max="0.12" step="0.002" value="-0.038" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="rowGap" data-i18n="tree.rowGap">行距</label><output id="rowGapValue" for="rowGap">4 px</output></div>
+              <input id="rowGap" type="range" min="0" max="40" step="1" value="4" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="letterHeight" data-i18n="tree.letterHeight">字的高度</label><output id="letterHeightValue" for="letterHeight">100%</output></div>
+              <input id="letterHeight" type="range" min="70" max="145" step="1" value="100" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="letterWidth" data-i18n="tree.letterWidth">字的宽度</label><output id="letterWidthValue" for="letterWidth">100%</output></div>
+              <input id="letterWidth" type="range" min="70" max="145" step="1" value="100" />
+            </div>
+            <div class="control-group">
+              <div class="control-head"><label for="taper" data-i18n="tree.taper">梯形程度</label><output id="taperValue" for="taper">100%</output></div>
+              <input id="taper" type="range" min="0" max="150" step="1" value="100" />
+              <select class="panel-select" id="taperMode" aria-label="梯形变形模式" data-i18n-attr="aria-label:a11y.taperMode">
+                <option value="auto" data-i18n="tree.taperAuto">自动贴合斜边（推荐）</option>
+                <option value="uniform" data-i18n="tree.taperUniform">统一斜度</option>
+              </select>
+            </div>
+
+                  <div class="ed-foot is-center"><button class="gift-link" id="resetControls" type="button" data-i18n="ui.resetControls">恢复默认排版</button></div>
+                </div>
+              </details>
+            </section>
+            <!-- kept for links made before width/height existed: no longer shown -->
+            <div hidden>
+          <input id="fontScale" type="range" min="70" max="135" step="1" value="100" /><output id="fontScaleValue"></output>
+          <input id="treeScale" type="range" min="70" max="130" step="1" value="100" /><output id="treeScaleValue"></output>
+          <input id="treeWidth" type="range" min="58" max="100" step="1" value="78" /><output id="treeWidthValue"></output>
+        </div>
+
+          </div>
+
+          <div class="panel-pane gift-pane" id="giftPane">
+            <section class="tool" data-tool="item">
+              <div class="gift-cats no-type" id="giftCats" role="tablist" aria-label="礼物分类" data-i18n-attr="aria-label:a11y.giftCats"></div>
+              <div class="gift-grid is-strip no-type" id="giftGrid" role="listbox" aria-label="选择礼物" data-i18n-attr="aria-label:a11y.giftGrid"></div>
+            </section>
+            <section class="tool" data-tool="note">
+                <div class="gift-words" id="giftWords">
+                  <div class="gift-photo" id="giftPhoto" hidden>
+              <input id="giftPhotoFile" type="file" accept="image/*" hidden />
+              <div class="gift-photo-row">
+                <button class="gift-photo-pick" id="giftPhotoPick" type="button"><svg class="ui-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2.4"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17l4.6-4 3.2 2.6 3.4-3.6 4 4"/></svg><span id="giftPhotoLabel"></span></button>
+                <button class="gift-link" id="giftPhotoRemove" type="button" hidden data-i18n="photo.remove">拿掉照片</button>
+              </div>
+              <p class="gift-photo-help" id="giftPhotoHelp"></p>
+            </div>
+            
+                  <div class="quick-field gift-field">
+                    <label for="giftNote" id="giftNoteLabel" data-i18n="gift.noteLabel">小纸条</label>
+                    <input id="giftNote" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" data-i18n-attr="placeholder:a11y.giftNote.placeholder" />
+                  </div>
+                  <div class="quick-field gift-field">
+                    <label for="giftName" id="giftNameLabel" data-i18n="gift.nameLabel">礼物名字</label>
+                    <input id="giftName" type="text" maxlength="16" autocomplete="off" enterkeyhint="done" />
+                  </div>
+                </div>
+            </section>
+            <section class="tool" data-tool="paper">
+              <div class="paper-swatches" id="paperSwatches" role="listbox" aria-label="包装纸图案" data-i18n-attr="aria-label:a11y.paperSwatches"></div>
+              <div class="color-row" id="paperColors" role="listbox" aria-label="包装纸颜色" data-i18n-attr="aria-label:a11y.paperColors"></div>
+              <div class="ed-foot is-center"><button class="gift-link" id="giftApplyAll" type="button" data-i18n="ui.giftApplyAll">用到全部礼物</button></div>
+            </section>
+            <section class="tool" data-tool="ribbon">
+              <div class="seg" id="ribbonStyles" role="radiogroup" aria-label="丝带样式" data-i18n-attr="aria-label:a11y.ribbonStyles"></div>
+              <div class="ribbon-swatches" id="ribbonSwatches" role="listbox" aria-label="丝带颜色" data-i18n-attr="aria-label:a11y.ribbonSwatches"></div>
+            </section>
+            <section class="tool" data-tool="stickers">
+              <div class="sticker-grid" id="stickerGrid" aria-label="贴纸" data-i18n-attr="aria-label:a11y.stickerGrid"></div>
+              <div class="ed-foot"><span class="ed-note" data-i18n="ui.giftHelp">拖动摆位置，点一下转角度，拖出去就撕掉</span><button class="gift-link" id="stickersClear" type="button" data-i18n="ui.stickersClear">全部撕掉</button></div>
+            </section>
+          </div>
+
+          <div class="panel-pane" id="cardPane">
+            <section class="tool" data-tool="msg">
+              <div class="template-chips no-type" id="msgChips" role="group" data-i18n-attr="aria-label:a11y.msgChips"></div>
+              <div class="msg-field">
+                <textarea class="content-editor" id="cardMsg" rows="4" aria-label="写在贺卡里面的话" data-i18n-attr="aria-label:a11y.cardMsg"></textarea>
+                <span class="gift-note-count" id="cardMsgCount">0 / 120</span>
+              </div>
+            </section>
+            <section class="tool" data-tool="from">
+              <input class="big-input" id="fromName" type="text" maxlength="12" placeholder="例如：小美" autocomplete="off" enterkeyhint="done" aria-label="署名" data-i18n-attr="placeholder:a11y.fromName.placeholder;aria-label:card.fromLabel">
+            </section>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="card-view" id="cardView" hidden>
+    <header class="gcv-top">
+      <p class="gcv-title" id="gcvTitle"></p>
+      <p class="gcv-banner" id="gcvBanner" hidden></p>
+    </header>
+    <div class="gcv-stage" id="gcvStage">
+      <div class="gc" id="gc" tabindex="0" role="button" aria-label="圣诞贺卡" data-i18n-attr="aria-label:a11y.gc">
+        <div class="gc-inside" aria-label="贺卡里面：信和礼物" data-i18n-attr="aria-label:a11y.gcInside"><div class="gc-page" id="gcPage"></div></div>
+        <div class="gc-cover">
+          <div class="gc-face gc-front" id="gcFront"></div>
+          <div class="gc-face gc-back" id="gcBack"><div class="gc-scene" id="gcScene"></div></div>
+        </div>
+        <div class="gc-seal" id="gcSeal" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><path d="M60 6C74 4 82 14 94 18S114 34 112 50S118 74 108 86S92 110 76 112S48 118 36 110S10 96 8 80S2 52 12 38S44 8 60 6Z" fill="#9f1d25"/>
+            <circle cx="60" cy="60" r="38" fill="none" stroke="#7a121a" stroke-width="4"/><circle cx="60" cy="60" r="32" fill="#b4252e"/>
+            <path d="M60 34L78 64H68L80 82H40L52 64H42Z" fill="#7a121a"/><rect x="56" y="82" width="8" height="9" fill="#7a121a"/>
+            <path d="M40 30C48 22 60 20 70 22" fill="none" stroke="#e2626a" stroke-width="4" stroke-linecap="round" opacity=".6"/></svg>
+          <span class="gc-seal-label" data-i18n="ui.gcSealLabel">交换后开启</span>
+        </div>
+      </div>
+    </div>
+    <div class="gcv-swap" id="gcvSwap" hidden></div>
+    <footer class="gcv-foot">
+      <p class="gcv-hint" id="gcvHint"></p>
+      <div class="gcv-actions" id="gcvActions"></div>
+    </footer>
+    <div class="gcv-dialog" id="gcvDialog" hidden role="dialog" aria-modal="true"><div class="gcv-dialog-box" id="gcvDialogBox"></div></div>
+  </div>
+  <div class="xsheet" id="xSheet" hidden role="dialog" aria-modal="true" aria-labelledby="xSheetTitle">
+    <div class="xsheet-card">
+      <button class="xsheet-close" id="xSheetClose" type="button" aria-label="关闭" data-i18n-attr="aria-label:common.close">×</button>
+      <h3 class="xsheet-title" id="xSheetTitle"></h3>
+      <p class="xsheet-sub" id="xSheetSub"></p>
+      <div class="xsheet-qr"><canvas id="xSheetQr" width="1080" height="1920" aria-label="贺卡分享图" data-i18n-attr="aria-label:share.previewAlt"></canvas><span class="share-loading" data-i18n="share.qrLoading">正在生成二维码…</span></div>
+      <div class="xsheet-actions">
+        <button class="xsheet-btn is-light" id="xSheetCopy" type="button" data-i18n="share.copy">复制链接</button>
+        <button class="xsheet-btn is-light" id="xSheetSave" type="button" data-i18n="share.saveImage">保存图片</button>
+        <button class="share-native" id="xSheetNative" type="button"><svg class="ui-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4.5M7.8 8.5L12 4.3l4.2 4.2"/><path d="M5 12.5v5.2A1.8 1.8 0 006.8 19.5h10.4a1.8 1.8 0 001.8-1.8v-5.2"/></svg><span data-i18n="share.nativeBtn">分享给朋友</span></button>
+      </div>
+      <p class="xsheet-warn" id="xSheetWarn" hidden></p>
+    </div>
+  </div>
+  <div class="unwrap" id="unwrap" hidden role="dialog" aria-modal="true" aria-label="拆礼物" data-i18n-attr="aria-label:a11y.unwrap">
+    <canvas class="unwrap-canvas" id="unwrapCanvas" role="img"></canvas>
+    <button class="unwrap-close" id="unwrapClose" type="button" aria-label="关闭" data-i18n-attr="aria-label:common.close">×</button>
+    <div class="unwrap-foot" id="unwrapFoot">
+      <p class="unwrap-hint" id="unwrapHint"></p>
+      <button class="unwrap-help" id="unwrapHelp" type="button"></button>
+    </div>
+    <div class="unwrap-card" id="unwrapCard" hidden>
+      <div class="unwrap-card-name" id="unwrapName"></div>
+      <p class="unwrap-card-note" id="unwrapNote" hidden></p>
+      <p class="unwrap-card-from" id="unwrapFrom" hidden></p>
+      <div class="unwrap-card-actions">
+        <button class="unwrap-done" id="unwrapDone" type="button" data-i18n="ui.unwrapDone">收下啦</button>
+        <button class="unwrap-next" id="unwrapNext" type="button" hidden data-i18n="ui.unwrapNext">拆下一个 →</button>
+      </div>
+    </div>
+  </div>
+  <div class="reward-sheet" id="rewardSheet" hidden role="dialog" aria-modal="true" aria-labelledby="rewardHead">
+    <div class="reward-card" id="rewardCard">
+      <button class="reward-close" id="rewardClose" type="button" aria-label="关闭" data-i18n-attr="aria-label:common.close">×</button>
+      <div id="rewardIntro">
+        <h3 class="reward-head" id="rewardHead" data-i18n="ui.rewardHead">还有一份惊喜</h3>
+        <p class="reward-sub" data-i18n="ui.rewardSub">点开礼物，领取你的 2027 关键词</p>
+        <button class="reward-gift" id="rewardOpen" type="button" aria-label="拆开礼物" data-i18n-attr="aria-label:a11y.rewardOpen"><img src="assets/art/gift3.webp" alt=""></button>
+      </div>
+      <div id="rewardResult" hidden>
+        <p class="reward-tiptext" id="rewardTip">你的 2027 关键词</p>
+        <span class="reward-tier" id="rewardTier"></span>
+        <div class="reward-kw" id="rewardKw"></div>
+        <p class="reward-line" id="rewardLine"></p>
+        <div class="reward-actions">
+          <button class="reward-btn" id="rewardSave" type="button" data-i18n="share.saveImage">保存图片</button>
+          <button class="reward-btn" id="rewardShare" type="button" data-i18n="ui.rewardShare">分享图片</button>
+        </div>
+        <button class="reward-link" id="rewardAgain" type="button"><svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg><span data-i18n="ui.rewardAgain">换一个</span></button>
+        <button class="reward-cta" id="rewardCta" type="button">我也来做一个 ✦</button>
+        <p class="reward-note" id="rewardNote" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <span class="measure" id="measure" aria-hidden="true"></span>
+
+  <!-- QR code generator (third-party, MIT) as a classic script; it defines window.qrcode. -->
+  <script src="js/vendor/qrcode.js" defer></script>
+  <script>var __BUILD__ = new URL("build/656e1f33/app.js", document.baseURI).href;</script>
+  <script src="build/656e1f33/app.js" defer></script>
+</body>
+</html>

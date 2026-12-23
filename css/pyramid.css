@@ -1,0 +1,72 @@
+/* The 3D pyramid the text tree turns into while it is rotated. */
+
+/* ---------- 3D pyramid tree ----------
+   The original flat composition stays in the DOM only as an invisible measuring
+   source. Four tilted canopy faces + four vertical trunk faces are rendered from it.
+   At rest the front faces are shown with NO transform at all (is-flat), so the card is
+   pixel-identical to the 2D version; 3D only switches on while the user rotates. */
+.composition.is-layout-source { visibility:hidden; pointer-events:none; }
+.pyr {
+  position:absolute; z-index:2; left:50%; top:var(--tree-cy, 42%);
+  width:min(var(--composition-width, 78%), 760px);
+  transform:translate(-50%,-50%) scale(var(--tree-fit-x, var(--tree-fit, 1)), var(--tree-fit-y, var(--tree-fit, 1)));
+  transform-origin:center center;
+  will-change:transform;
+  user-select:none; -webkit-user-select:none;
+}
+.pyr:focus { outline:none; }
+.pyr:focus-visible { outline:2px solid #bd8730; outline-offset:6px; border-radius:6px; }
+.pyr-stage { position:absolute; inset:0; perspective-origin:50% 50%; }
+.pyr-rot { position:absolute; inset:0; transform-style:preserve-3d; transform-origin:50% 50%; }
+.face {
+  position:absolute; left:0; top:0;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  pointer-events:none;
+}
+.face-body { position:absolute; left:0; top:0; z-index:0; width:100%; display:flex; flex-direction:column; align-items:center; }
+.sticker-layer { position:absolute; inset:0; z-index:1; pointer-events:none; }
+.face-canopy .tree-trunk, .face-canopy .bottom-star { visibility:hidden; }
+/* Only ONE star on the tree: the faces' copies are hidden; a single apex star sits centred above the pyramid. */
+.face .top-star { visibility:hidden; }
+.pyr > .apex-star { position:absolute; left:50%; top:0; transform:translateX(-50%); z-index:3; pointer-events:none; margin:0; }
+.face-trunk .top-star, .face-trunk .rows { visibility:hidden; }
+.pyr.is-flat .pyr-stage { perspective:none !important; }
+.pyr.is-flat .pyr-rot { transform:none !important; transform-style:flat; }
+.pyr.is-flat .face { transform:none !important; filter:none !important; visibility:hidden; }
+.pyr.is-flat .face.is-front { visibility:visible; }
+.poster { cursor:grab; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.poster.is-rotating { cursor:grabbing; }
+
+.face-dots { position: absolute; left: 0; right: 0; bottom: 3%; display: flex; justify-content: center; gap: 8px; pointer-events: none; z-index: 5; }
+.face-dots[hidden] { display: none; }
+.face-dots i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid #a3343a; background: rgba(255,253,248,.9); }
+.face-dots i.is-done { background: #a3343a; }
+.face-dots i.is-front { transform: scale(1.4); }
+
+/* every strip torn: the page dims, the lines light up from the bottom, then the star (reveal/strips.js) */
+.poster.is-lit::before {
+  content:''; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit; background:#4a3018; mix-blend-mode:multiply;
+  animation:lit-dim calc(var(--star-at, 1.2s) + .7s) linear both;
+}
+@keyframes lit-dim { 0% { opacity:0; } 22%, 62% { opacity:.6; } 100% { opacity:0; } }
+.poster.is-lit::after {
+  content:''; position:absolute; left:-20%; right:-20%; top:-8%; height:80%; z-index:1; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(255,226,150,.8), rgba(255,206,110,.24) 45%, transparent 75%);
+  animation:lit-halo 2s var(--star-at, 1.2s) ease-out both;
+}
+@keyframes lit-halo { 0% { opacity:0; } 22% { opacity:1; } 100% { opacity:0; } }
+.poster.is-lit :is(.tree-row, .tree-trunk) { animation:row-lit .75s var(--lit, 0ms) ease-out both; }
+@keyframes row-lit {
+  0% { filter:brightness(.55); }
+  45% { filter:brightness(1.4) drop-shadow(0 0 6px rgba(255,214,120,.95)); }
+  100% { filter:brightness(1) drop-shadow(0 0 0 rgba(255,214,120,0)); }
+}
+.poster.is-lit .apex-star { animation:star-lit 1.5s var(--star-at, 1.2s) var(--ease-out) both; }
+@keyframes star-lit {
+  0% { filter:brightness(.6); scale:1; }
+  28% { filter:brightness(1.35) drop-shadow(0 0 16px rgba(255,214,120,1)); scale:1.12; }
+  100% { filter:brightness(1) drop-shadow(0 0 0 rgba(255,214,120,0)); scale:1; }
+}
+/* on a look's own page the room goes dark blue rather than brown, which would muddy its colours */
+.poster.has-skin.is-lit::before { background:#1b2136; }
+.poster.has-skin .film-dim { background:rgba(20,22,42,.6); }

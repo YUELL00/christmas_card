@@ -1,0 +1,8 @@
+/* Layout of the shared stage across window sizes. The editor's own layout is in editor.css. */
+
+@media (max-height:620px) and (min-width:1101px) {
+  .rows { gap:2px; }
+}
+@media (max-width:1100px) {
+  .poster { width:min(100%, 560px); max-width:100%; height:auto; }
+}

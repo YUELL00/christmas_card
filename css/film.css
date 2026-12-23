@@ -1,0 +1,36 @@
+/* The film after 完成 (js/film/film.js). It sits over the finished card, under the scraps canvas. */
+.film { position:fixed; inset:0; touch-action:none; z-index:58; overflow:hidden; cursor:default; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+.film > * { pointer-events:none; }
+.film-night { position:absolute; inset:0; opacity:0; background:radial-gradient(70% 52% at 50% 44%, #24604a 0%, #123c2e 46%, #071d17 100%); }
+.film-lights { position:absolute; left:0; top:0; }
+.film-lights canvas { display:block; }
+.film-cam { position:absolute; inset:0; }
+.film-book { position:absolute; inset:0; perspective:1500px; }
+.film-book > * { position:absolute; left:var(--x); top:var(--y); right:auto; bottom:auto; width:var(--pw); height:var(--ph); }
+.film-cover { transform-style:preserve-3d; }
+.film-inside .lp-gift { transition:none; }
+.film-lamp { position:absolute; width:0; height:0; opacity:0; }
+.film-lamp::before { content:''; position:absolute; left:calc(var(--pw) * -1.6); top:calc(var(--pw) * -1.8); width:calc(var(--pw) * 3.2); height:calc(var(--pw) * 3.6); background:radial-gradient(closest-side, rgba(255,192,108,.72), rgba(255,176,88,.42) 28%, rgba(255,160,70,.17) 52%, rgba(255,150,60,.05) 74%, transparent); }
+.film-dim, .film-halo, .film-glow { position:absolute; z-index:3; opacity:0; pointer-events:none; }
+.film-dim { inset:0; background:rgba(38,22,10,.56); }
+.film-halo { left:-20%; right:-20%; top:-8%; height:80%; background:radial-gradient(closest-side, rgba(255,226,150,.5), rgba(255,206,110,.16) 45%, transparent 75%); }
+.film-glow { background:radial-gradient(closest-side, rgba(255,206,112,.62), rgba(255,190,90,.22) 55%, transparent); }
+.film .film-bright { z-index:4; }
+.film .film-paper { z-index:5; }
+.film-bright :is(.tree-row, .tree-trunk, .apex-star, .row-art.is-back) { opacity:0; }
+/* every part that moves or fades is a picture of its own from the start: see film.js */
+.film :is(.film-night, .film-lights, .film-lamp, .film-dim, .film-halo, .film-glow, .gc-letter-to, .gc-letter-from, .gc-letter-body > *),
+.film-bright :is(.tree-row, .tree-trunk, .apex-star, .row-art.is-back) { will-change:opacity; }
+.film :is(.film-inside, .film-cover, .film-strip, .film-cut, .film-sheet) { will-change:transform; }
+.film-strip { position:absolute; will-change:transform, opacity; }
+.film-cut { position:absolute; left:0; top:0; overflow:hidden; transform-origin:0 0; }
+.film-sheet.paper-face { inset:auto; left:0; top:0; transform-origin:0 0; }
+.film-sheet.is-fold { background-color:#cba27a; }
+.film-sheet.is-fold::after { content:''; position:absolute; inset:0; background:rgba(255,236,208,.2); }
+.film-shade { position:absolute; left:0; width:14px; background:linear-gradient(90deg, rgba(52,28,8,.3), transparent); }
+/* the page underneath waits: its card is there, its words and buttons come in as the film lands */
+.is-filming .gcv-top, .is-filming .gcv-foot, .is-filming .bgm { visibility:hidden; animation:none !important; }
+/* opacity, not visibility: parts of the tree set visibility themselves */
+.is-filming .gc, .is-filming .stage > .poster { opacity:0 !important; animation:none !important; }
+/* and everything underneath rests: only the film moves */
+.is-filming .app-shell *, .is-filming .app-shell *::before, .is-filming .app-shell *::after { animation-play-state:paused !important; }

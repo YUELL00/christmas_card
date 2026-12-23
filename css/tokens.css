@@ -1,0 +1,130 @@
+/* Design tokens: the one place for colour, type, shape, depth and motion.
+   Interface chrome uses these; the card artwork keeps its own palette (poster.css, covers.js). */
+
+:root {
+  /* pine: the table the card lies on */
+  --pine-950:#07201a;
+  --pine-900:#0b2b22;
+  --pine-800:#10392d;
+  --pine-700:#155a45;
+  --pine-500:#2f7a5f;
+
+  /* paper: sheets, dialogs, the card itself */
+  --paper-0:#fffdf8;
+  --paper-50:#fbf6ec;
+  --paper-100:#f6efe2;
+  --paper-200:#ece2d0;
+  --paper-300:#ddd0b9;
+
+  /* ink */
+  --ink-900:#1c2621;
+  --ink-700:#3a4540;
+  --ink-500:#6b726b;
+  --ink-300:#a6aaa2;
+
+  /* accents (shared with the artwork) */
+  --berry:#bd3032;
+  --berry-deep:#a3242b;
+  --gold:#d9a12f;
+  --gold-soft:#f1dca0;
+  --cream-on-pine:#f6ecd5;
+
+  /* the stage behind everything: frosted pine, pale enough for cream paper and red to glow on,
+     with one soft light from above */
+  --stage-base:#dfe7dc;
+  --stage-floor-rgb:220,229,217;
+  --stage-bg:linear-gradient(#eff2ec 0%, #e6ece2 48%, #d8e1d5 100%);
+  --stage-lamp:radial-gradient(85% 52% at 50% 26%, rgba(255,248,226,.95), rgba(255,246,222,.35) 52%, transparent 78%);
+
+  /* what sits on the stage: text, controls, the main button */
+  --on-stage:#1c2e26;
+  --on-stage-rgb:28,46,38;
+  --stage-title:#1c3a2e;
+  --stage-ctrl:rgba(255,253,249,.72);
+  --stage-ctrl-line:rgba(38,33,28,.09);
+  /* the one red belongs to handing a card over (and to its wax seal), nothing else */
+  --red-ink:#a5282c;
+  --red-ink-hover:#b43336;
+  --send-fg:#fdf8f1;
+  /* going on: ink of pine by day, a piece of lit paper in the night (.card-view) */
+  --go-bg:#1f4a3b;
+  --go-fg:#fbf6ea;
+  --go-shadow:0 6px 16px rgba(24,56,44,.2);
+  /* what is chosen: a hairline of gold round a breath of colour */
+  --pick-line:#c0964a;
+  --pick-soft:rgba(192,150,74,.1);
+  --pick-ring:inset 0 0 0 1.25px var(--pick-line);
+
+  /* the editing sheet */
+  --sheet-bg:#fffdf9;
+  --sheet-ink:#1c2e26;
+  --sheet-muted:#6b776f;
+  --sheet-line:rgba(28,46,38,.09);
+  --field:#f2f2ea;                /* the quiet fill of fields and choices */
+  --pick:#1f5a45;                 /* what is chosen */
+  --sheet-radius:22px;
+  --sheet-shadow:0 -10px 40px rgba(28,52,40,.14);
+  --sheet-blur:none;
+  --primary-bg:var(--pick);          /* selected states: tabs, chips */
+  --primary-fg:#fdf8f1;
+  --primary-shadow:none;
+  --btn-radius:999px;
+  --accent:var(--pick);
+
+  /* glass for controls floating over the stage or the card */
+  --glass-dark:rgba(9,30,24,.52);
+  --glass-dark-line:rgba(246,236,213,.16);
+  --glass-light:rgba(255,255,252,.86);
+  --glass-light-line:rgba(28,46,38,.07);
+  --glass-blur:saturate(1.4) blur(14px);
+
+  /* the top edge. In full screen a phone reports the whole strip beside its camera as unsafe,
+     though only the camera itself is: buttons and titles may sit in the lower part of it */
+  --top:max(8px, calc(env(safe-area-inset-top, 0px) - 22px));
+
+  /* type */
+  --font-ui:-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --font-letter:"ZCOOL KuaiLe", var(--cjk-sans);      /* the letter, in a round friendly hand */
+  --font-display:"Noto Serif SC", "Songti SC", "Source Han Serif SC", serif;
+  --fs-2xs:11px;
+  --fs-xs:12px;
+  --fs-sm:13px;
+  --fs-md:15px;
+  --fs-lg:17px;
+  --fs-xl:21px;
+  --fs-2xl:26px;
+  --fw-regular:400;
+  --fw-medium:500;
+  --fw-bold:600;
+  --tracking-ui:.01em;
+  --tracking-title:.01em;     /* Chinese and Japanese titles breathe more, below */
+
+  /* shape */
+  --r-xs:6px;
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:20px;
+  --r-xl:24px;
+  --r-pill:999px;
+  --hit:44px;            /* minimum touch target */
+
+  /* depth */
+  --shadow-1:0 1px 2px rgba(20,30,25,.08), 0 2px 8px rgba(20,30,25,.06);
+  --shadow-2:0 5px 18px rgba(28,52,40,.11), 0 1px 3px rgba(28,52,40,.07);
+  --shadow-float:0 22px 50px rgba(28,52,40,.22), 0 3px 8px rgba(28,52,40,.1);
+  --shadow-dialog:0 30px 70px rgba(6,18,14,.42), 0 4px 14px rgba(6,18,14,.18);
+  --shadow-sheet:0 -12px 36px rgba(4,16,12,.22);
+
+  /* motion */
+  /* how things move: paper (out: quick to start, settles), a change of place (in-out), and a slight give
+     (spring) for things let go. Small answers .16s, most things .26s, large pieces .44s. New styles use these. */
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-in-out:cubic-bezier(.55,.05,.2,1);
+  --ease-spring:cubic-bezier(.3,1.2,.45,1);
+  --dur-fast:.16s;
+  --dur-base:.26s;
+  --dur-slow:.44s;
+}
+
+:root:is(:lang(zh), :lang(ja)) { --tracking-title:.1em; }
+:root:lang(ja) :is(.gcv-title, .xsheet-title, .reward-head) { word-break:auto-phrase; text-wrap:balance; }
