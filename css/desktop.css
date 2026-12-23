@@ -95,6 +95,7 @@
   #xSheet .xsheet-sub { grid-column:2; grid-row:3; margin:0 0 24px; }
   #xSheet .xsheet-actions { grid-column:2; grid-row:4; flex-direction:column; gap:10px; }
   #xSheet .xsheet-actions .xsheet-btn { flex:none; width:100%; min-height:52px; }
+  #xSheet .xsheet-actions .share-native { flex:none; width:100%; min-height:56px; margin:0 0 4px; }      /* in a column, a basis of 100% would be its height */
   #xSheet .xsheet-warn { grid-column:2; grid-row:5; }
 }
 
