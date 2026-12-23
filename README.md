@@ -5,7 +5,7 @@
 **A Christmas card you tear open by hand.**<br>**一张要亲手撕开的圣诞贺卡。**
 
 ```
-[✨ Open the Christmas Studio] (https://yuell00.github.io/christmas_card/)
+[✨ Open the Christmas Studio](https://yuell00.github.io/christmas_card/)
 ```
 
 [English](#english) · [中文](#中文)
