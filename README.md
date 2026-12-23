@@ -2,11 +2,9 @@
 
 # 🎄 Merry Christmas
 
-**A Christmas card you tear open by hand.**<br>**一张要亲手撕开的圣诞贺卡。**
+**A Christmas card your friends have to tear open.**<br>**一张要亲手撕开的圣诞贺卡。**
 
-```
-[✨ Open the Christmas Studio](https://yuell00.github.io/christmas_card/)
-```
+### [✨ Click me to Make a Card](https://yuell00.github.io/christmas_card/)
 
 [English](#english) · [中文](#中文)
 
@@ -18,55 +16,79 @@
 
 ## English
 
-An interactive digital Christmas card, made for phones. Behind strips of brown paper stands a Christmas tree built out of your own words; beside it are a letter and wrapped presents. Whoever receives it tears, turns, unties and unwraps it all with a finger.
+I made a Christmas card website 🎄
 
-No app, no account, no server. The whole card travels inside its link.
+You type a few lines and they turn into a little Christmas tree. Then the tree gets covered in brown paper, and whoever you send it to has to tear the paper off with their finger to read it. There are presents under the tree too. One of them might be a cockroach.
 
-### Features
+### Try opening one
 
-- **Tear it open.** Paper strips peel off under your finger, line by line. The tree is 3D: turn it, and there are words on all four sides.
-- **Real presents.** Up to six, from a durian to a cockroach. Pull the bow, rip the paper, see what jumps out.
-- **Swap to unlock.** Seal a card with wax, and your friend must send one back before it opens.
-- **15 looks.** Each changes the cover, the lettering, the letter page and the wrapping, from neon to gingerbread to ASCII.
-- **Ready in a minute.** Eight finished cards to start from, some sweet, some silly, one rather flirty. Everything can be rewritten.
-- **Swipe up to share.** The tree dissolves into a QR code.
-- **Four languages.** 中文, English, Bahasa Melayu, 日本語, with a good dose of Malaysia.
+- [A card from Santa](https://yuell00.github.io/christmas_card/#GCiigKB5c2I-Ali)
+- [一张中文的（火锅局）](https://yuell00.github.io/christmas_card/#GCiigqUC8o)
+
+<p align="center">
+  <img src="docs/images/tear.gif" width="260" alt="Tearing the paper off the tree">
+  &nbsp;&nbsp;
+  <img src="docs/images/unwrap.gif" width="260" alt="Unwrapping a present: it's a cockroach">
+</p>
+
+### Making one
+
+Pick one of the 8 ready-made cards (or start from a blank one) and change the words to whatever you want to say. The tree has 4 sides, so you can hide a few more lines on the back.
+
+There are 15 styles, like vintage postcard, neon, 8-bit and a Malaysian shophouse. Each one changes the cover, the lettering, the letter and the gift wrapping.
+
+You can put up to 6 presents under the tree, each with a little note, and write a letter on the next page. You can also seal the card with wax, then your friend has to make you a card back before they can open yours.
 
 ![The fifteen looks](docs/images/looks.jpg)
 
-### Under the hood
+### Sending it
 
-- **No framework, no backend.** Plain JavaScript modules, CSS and Canvas.
-- **A card in about 11 characters.** Links store only what differs from a ready-made card, bit by bit, with a custom text code where common Chinese characters and letters take the fewest bits.
-- **Lettering lit in real time.** Your words become gold, balloon foil, neon or gingerbread through relief shading in Web Workers, not pre-made pictures.
-- **A 3D tree of text.** Four sides of any length are balanced into one tree, then folded into a pyramid with CSS 3D.
-- **Synthesised sound.** Tearing paper, music-box notes and sleigh bells are generated with Web Audio.
+Copy the link and paste it in any chat. Or swipe up on the tree and it turns into a QR code in an airmail envelope. Save that picture for your IG story, and people can just screenshot it and scan.
+
+<p align="center"><img src="docs/images/share.jpg" width="300" alt="The share picture: an airmail envelope with a QR code"></p>
+
+The card only lives in its link. The website doesn't keep a copy, so don't lose it.
 
 ---
 
 ## 中文
 
-一张为手机设计的互动圣诞贺卡。牛皮纸下面藏着一棵用你的话拼成的圣诞树，旁边是一封信和包好的礼物。收到的人要用手指去撕、去转、去解开、去拆。
+我做了一个圣诞贺卡网站 🎄
 
-不用下载，不用注册，也没有服务器。整张贺卡都装在链接里。
+你打几句话，它会变成一棵小圣诞树，然后整棵树被牛皮纸盖起来。收到的人要用手指一条条撕开，才看得到你写了什么。树下还有礼物，其中一个可能是蟑螂。
 
-### 主要功能
+### 先拆一张试试
 
-- **亲手撕开**：牛皮纸跟着手指一条条撕下来，话一行行露出来。树是立体的，转过去，四面都有字。
-- **真的能拆的礼物**：最多六个，从榴梿到蟑螂都有。拉开蝴蝶结，撕掉包装纸，看看跳出来的是什么。
-- **交换才能拆**：盖上火漆，对方要先回你一张，才能打开你的。
-- **15 款风格**：封面、字、信纸和包装一起变，从霓虹、姜饼到字符画。
-- **一分钟就能做好**：8 张现成的卡，有温柔的、搞怪的，也有点暧昧的。每个字都能改。
-- **往上一划就分享**：圣诞树散成粒子，变成二维码。
-- **四种语言**：中文、English、Bahasa Melayu、日本語，还有很多马来西亚味道。
+- [火锅局的邀请](https://yuell00.github.io/christmas_card/#GCiigqUC8o)
+- [Santa 寄来的卡（英文）](https://yuell00.github.io/christmas_card/#GCiigKB5c2I-Ali)
 
-### 特别的技术
+<p align="center">
+  <img src="docs/images/tear.gif" width="260" alt="撕开盖着圣诞树的牛皮纸">
+  &nbsp;&nbsp;
+  <img src="docs/images/unwrap.gif" width="260" alt="拆礼物：是一只蟑螂">
+</p>
 
-- **没有框架，没有后端**：只用原生 JavaScript、CSS 和 Canvas。
-- **一张卡最短只要约 11 个字符**：链接只记录和现成贺卡不一样的地方，逐位压缩；文字有自己的编码，越常用的字越短。
-- **即时打光的立体字**：你写的字会当场变成金箔、气球、霓虹灯或姜饼，由 Web Worker 计算浮雕光影，不是现成图片。
-- **用文字搭的 3D 圣诞树**：四面字数不同，也会自动配成同一棵树，再用 CSS 3D 折成金字塔。
-- **声音都是合成的**：撕纸声、音乐盒和雪橇铃，全部由 Web Audio 即时产生。
+### 怎么做
+
+从 8 张现成的卡里挑一张（或者从空白开始），把字改成你想说的话。树有四面，背面还能多藏几句。
+
+风格有 15 种，复古明信片、霓虹、8-bit、南洋店屋都有，封面、字体、信纸和礼物包装会跟着一起换。
+
+树下最多放 6 份礼物，每份可以附一张小纸条，旁边那页还能写一封信。你也可以盖上火漆，这样对方要先回你一张卡才能打开。
+
+### 怎么寄
+
+复制链接丢到聊天里就行。或者在树上往上一划，它会变成装在信封里的二维码，存下来发 IG 快拍，别人截图扫一下就能打开。
+
+卡只存在链接里，网站不会帮你留一份，所以别弄丢了。
+
+---
+
+## Run it yourself · 自己跑起来
+
+Open `dev.html` with any local server, e.g. `npx http-server -p 8765` and then `localhost:8765/dev.html`. Run `sh build.sh` after changing things, it bundles everything into `build/` and updates `index.html` (that's the page GitHub Pages serves). More notes on how things work are in [docs/development.md](docs/development.md).
+
+用任意本地服务器打开 `dev.html` 就能改，改完跑一次 `sh build.sh`，它会打包到 `build/` 并更新 `index.html`。更详细的说明在 [docs/development.md](docs/development.md)。
 
 ---
 

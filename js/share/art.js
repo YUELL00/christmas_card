@@ -4,7 +4,7 @@
 import { ART_MASKS } from '../data/art-masks.js';
 
 const ART_FILES = ['holly-cluster2', 'snowman2', 'tree2', 'holly-cluster6', 'holly-cluster9', 'ribbon', 'gift3', 'gift4', 'gift5', 'gift6', 'sparkle-gold',
-  'finder-bow', 'snowflake', 'candy-cane', 'holly-cluster'];      // what the share images draw
+  'finder-bow', 'snowflake', 'candy-cane', 'holly-cluster', 'holly-cluster3', 'sparkle-teal'];      // what the share images draw
 const ART_CELL = 3;
 export const artImages = {};
 const artMaskCache = {};
