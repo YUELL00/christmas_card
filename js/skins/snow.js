@@ -1,7 +1,7 @@
 // Snow that keeps falling over a winter page: far, middle and near flakes on one slow wind.
 // Draws only while the page can be seen; stands still for people who prefer less motion.
 
-import { prefersReducedMotion } from '../core/env.js';
+import { prefersReducedMotion, lite } from '../core/env.js';
 
 const W = 540, H = 960;
 const live = new Map();       // canvas → flakes
@@ -37,7 +37,8 @@ function paint(c, list, dt, now) {
 }
 function tick(now) {
   raf = 0;
-  const dt = Math.min(0.05, (now - last) / 1000);
+  if (lite && now - last < 46) { raf = requestAnimationFrame(tick); return; }
+  const dt = Math.min(0.06, (now - last) / 1000);
   last = now;
   let any = false;
   live.forEach((s, c) => {

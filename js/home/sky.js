@@ -1,3 +1,4 @@
+import { lite } from '../core/env.js';
 // The home page's night: snow, and greeting cards drifting across it like leaves on dark water.
 //
 // Each card enters from the top or the right, drifts slowly down to the lower left and leaves;
@@ -56,7 +57,7 @@ export function createSky(root, { designs, letter = null, onPick }) {
   const goldNow = () => { const u = clock - goldAt; return u < 0 || u > 5.4 ? 0 : Math.min(1, u / 0.7) * Math.min(1, (5.4 - u) / 1.8); };
   const ctxB = backC.getContext('2d'), ctxF = frontC.getContext('2d');
   function makeFlakes() {
-    const n = Math.round(Math.min(150, W * H / 3600));
+    const n = Math.round(Math.min(150, W * H / (lite ? 7200 : 3600)));
     flakes = [];
     for (let i = 0; i < n; i += 1) flakes.push(flake(false, true));
     for (let i = 0; i < Math.round(n / 9); i += 1) flakes.push(flake(true, true));
@@ -188,7 +189,9 @@ export function createSky(root, { designs, letter = null, onPick }) {
   function step(now) {
     raf = 0;
     if (!running) return;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0);
+    // on phones: 30 frames a second with cards about, 20 for snow alone; flights stay at full speed
+    if (lite && now - last < (cardsOn ? 30 : 46) && !items.some(it => it.fly)) { raf = requestAnimationFrame(step); return; }
+    const dt = Math.min(0.06, (now - last) / 1000 || 0);
     last = now;
     clock += dt;
     pace += (paceTo - pace) * (1 - Math.exp(-dt / 0.8));
@@ -243,7 +246,7 @@ export function createSky(root, { designs, letter = null, onPick }) {
   function resize() {
     W = root.clientWidth; H = root.clientHeight;
     if (!W || !H) return;
-    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const dpr = Math.min(lite ? 1 : 1.5, window.devicePixelRatio || 1);
     for (const [c, g] of [[backC, ctxB], [frontC, ctxF]]) {
       c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);

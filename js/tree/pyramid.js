@@ -1,3 +1,4 @@
+import { lite } from '../core/env.js';
 // The text tree as a four-sided 3D pyramid. At rest the front face is shown flat, pixel-
 // identical to the 2D layout; perspective only fades in while the tree is turning.
 // Faces are clones of the layout source (tree/layout.js), rebuilt after every layout pass.
@@ -182,7 +183,7 @@ export function renderPyr() {
   faceEls.canopy.concat(faceEls.trunk).forEach(o => {
     const k = Number(o.face.dataset.face);
     const cos = Math.cos((pyrState.ang + k * 90) * Math.PI / 180);
-    const shade = cos > 0 ? 1 - 0.3 * (1 - cos) : 1;
+    const shade = !lite && cos > 0 ? 1 - 0.3 * (1 - cos) : 1;
     o.face.style.filter = shade > 0.996 ? '' : `brightness(${shade.toFixed(3)})`;
   });
 }
