@@ -11,6 +11,7 @@ const G = (family, weight) => `family=${family.replace(/ /g, '+')}${weight ? `:w
 const CN = 'https://cdn.jsdelivr.net/npm/@chinese-fonts/';
 const PX = n => `https://cdn.jsdelivr.net/npm/@fontsource/fusion-pixel-${n}px-proportional-sc@5.3.1/400.css`;
 const ROUND = `${CN}hcqyt@2.0.0/dist/ChillRoundFBold/result.css`;
+const SMILEY = `${CN}dyh@3.0.0/dist/SmileySans-Oblique/result.css`, YOUSHE = `${CN}ysbth@3.0.0/dist/${encodeURIComponent('优设标题黑')}/result.css`;
 const SANS = '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif', SERIF = '"Noto Serif SC", "Songti SC", serif';
 
 // page     colour behind the pictures, seen while they load
@@ -42,18 +43,18 @@ export const SKINS = [
     letter: { t: 500, b: 1040, b1: 1440, l: 110, r: 750, ink: '#4a2a78', to: '#4a2a78', from: '#d0308a', font: `"Fusion Pixel 12px Proportional SC", ${SANS}`, w: 400 },
     name: { x: 450, y: 1548, s: 44, c: '#4a2a78', font: `"Fusion Pixel 12px Proportional SC", ${SANS}`, w: 400, max: 620 },
     gifts: [[0, 'silver'], [1, 'white'], [2, 'hotpink']], fonts: { g: [G('Sniglet', '800')], u: [ROUND, PX(12)] } },
-  { id: 'luxe', page: '#0b3a2f', words: { han: ['Noto Serif SC', 900], latin: ['Bodoni Moda', 700] },
+  { id: 'luxe', page: '#0b3a2f', words: { han: ['Smiley Sans Oblique', 400], latin: ['Cinzel', 900] },
     pal: ['#e9c477', '#f4ecdb', '#e9c477'], each: false, tree: { cy: 0.422, h: 0.656, star: 0.25, gap: 17 },
     letter: { t: 540, b: 1080, b1: 1500, l: 90, r: 810, ink: '#15130f', to: '#0a4a39', from: '#a5762c', font: SERIF, w: 500 },
     name: { x: 56, y: 1530, s: 60, c: '#f4ecdb', font: SERIF, w: 700, anchor: 'start', max: 600 },
-    gifts: [[0, 'gold'], [1, 'cream'], [2, 'black']], fonts: { g: ['family=Bodoni+Moda:opsz,wght@6..96,700'] } },
+    gifts: [[0, 'gold'], [1, 'cream'], [2, 'black']], fonts: { g: [G('Cinzel', '900')], u: [SMILEY] } },
   { id: 'scandi', page: '#f8f1e3', words: { han: ['LXGW Marker Gothic', 400], latin: ['Jost', 700] },
     pal: ['#2f6a5c', '#c6432f', '#c4801c'], each: true, tree: { cy: 0.456, h: 0.700, star: 0.25, gap: 21 },
     letter: { t: 420, b: 1000, b1: 1010, l: 110, r: 790, ink: '#2c3a40', to: '#c6432f', from: '#2f6a5c', font: `"LXGW Marker Gothic", ${SANS}`, w: 400 },
     name: { x: 450, y: 1486, s: 38, c: '#2f6a5c', font: `"LXGW Marker Gothic", ${SANS}`, w: 400, max: 640 },
     gifts: [[0, 'red'], [1, 'white'], [2, 'gold']], fonts: { g: [G('LXGW Marker Gothic'), G('Jost', '700')] } },
   { id: 'craft', page: '#ecdcb8', words: { han: ['寒蝉全圆体 Bold', 700], latin: ['Sniglet', 800] },
-    pal: ['#2c6340', '#c2402f', '#e8a93a'], each: true, tree: { cy: 0.477, h: 0.659, star: 0.23, gap: 16 },
+    pal: ['#2c6340', '#c2402f', '#cf8a1c'], each: true, tree: { cy: 0.477, h: 0.659, star: 0.23, gap: 16 },
     letter: { t: 320, b: 1000, b1: 1000, l: 140, r: 760, ink: '#5a3d2a', to: '#2c6340', from: '#c2402f', font: `"Xiaolai SC", "ZCOOL KuaiLe", ${SANS}`, w: 400 },
     name: { x: 450, y: 1556, s: 42, c: '#7a4a2e', font: `"Xiaolai SC", "ZCOOL KuaiLe", ${SANS}`, w: 400, max: 700 },
     gifts: [[0, 'redtwine'], [1, 'twine'], [2, 'sage']], fonts: { g: [G('Sniglet', '800')], u: [ROUND, `${CN}xiaolai@3.0.0/dist/Xiaolai/result.css`] } },
@@ -72,11 +73,11 @@ export const SKINS = [
     letter: { t: 310, b: 1030, b1: 1030, l: 140, r: 760, ink: '#4a2c20', to: '#b9493c', from: '#5f7a5c', font: `"Yozai Medium", "ZCOOL KuaiLe", ${SANS}`, w: 500 },
     name: { x: 450, y: 1470, s: 44, c: '#7a4a2a', font: `"Yozai Medium", "ZCOOL KuaiLe", ${SANS}`, w: 500, max: 500 },
     gifts: [[0, 'cream'], [1, 'red'], [2, 'twine']], fonts: { g: [G('Fredoka', '700')], u: [ROUND, `${CN}yozai@3.0.0/dist/Yozai-Medium/result.css`] } },
-  { id: 'winter', page: '#4f97a8', snow: true, words: { han: ['Noto Serif SC', 900], latin: ['Noto Serif SC', 900] },
-    pal: ['#3f86d8', '#d9433c', '#3f86d8'], each: true, tree: { cy: 0.405, h: 0.680, star: 0.26, gap: 14 },
+  { id: 'winter', page: '#4f97a8', snow: true, words: { han: ['Noto Sans SC', 900], latin: ['Titan One', 400] },
+    pal: ['#1f4f8f', '#b8304a', '#3f8fc4'], each: false, tree: { cy: 0.405, h: 0.680, star: 0.26, gap: 14 },
     letter: { t: 330, b: 1010, b1: 1010, l: 140, r: 760, ink: '#1d3a52', to: '#b92f35', from: '#1c5478', font: SERIF, w: 700 },
     name: { x: 450, y: 1546, s: 42, c: '#1d3a52', font: SERIF, w: 900, max: 700 },
-    gifts: [[0, 'white'], [1, 'cream'], [2, 'blue']], fonts: { g: [] } },
+    gifts: [[0, 'white'], [1, 'cream'], [2, 'blue']], fonts: { g: [G('Noto Sans SC', '900'), G('Titan One')] } },
   { id: 'gothic', page: '#1a0c12', dark: true, words: { han: ['KingHwa_OldSong', 400], latin: ['UnifrakturCook', 700], title: true },
     pal: ['#fff4d6', '#fff4d6', '#f1cf86'], each: false, tree: { cy: 0.473, h: 0.678, star: 0.19, gap: 30 },
     letter: { t: 400, b: 1080, b1: 1080, l: 160, r: 740, ink: '#2b1a14', to: '#6d1020', from: '#6d1020', font: `"KingHwa_OldSong", ${SERIF}`, w: 400 },
@@ -92,11 +93,11 @@ export const SKINS = [
     letter: { t: 330, b: 1020, b1: 1020, l: 140, r: 760, ink: '#7a4a5c', to: '#f0609a', from: '#8f6fe8', font: `"ZCOOL KuaiLe", ${SANS}`, w: 400 },
     name: { x: 450, y: 1562, s: 42, c: '#7a4a5c', font: `"ZCOOL KuaiLe", ${SANS}`, w: 400, max: 700, rim: '#ffffff' },
     gifts: [[0, 'cream'], [1, 'mint'], [2, 'pink']], fonts: { g: [G('Sour Gummy', '800')] } },
-  { id: 'malay', page: '#fbf1da', words: { han: ['Ma Shan Zheng', 400], latin: ['Limelight', 400] },
+  { id: 'malay', page: '#fbf1da', words: { han: ['YouSheBiaoTiHei', 400], latin: ['Alfa Slab One', 400] },
     pal: ['#17706a', '#7d1626', '#b9791a'], each: true, tree: { cy: 0.497, h: 0.738, star: 0.33, gap: 13 },
     letter: { t: 570, b: 1160, b1: 1160, l: 200, r: 760, gh: 0.42, ink: '#33251a', to: '#17706a', from: '#7d1626', font: `"LXGW WenKai TC", "LXGW WenKai", ${SERIF}`, w: 700 },
-    name: { x: 181, y: 1514, s: 54, c: '#ffe2a0', font: `"Ma Shan Zheng", ${SERIF}`, w: 400, max: 220, none: 'Noel' },
-    gifts: [[0, 'gold'], [1, 'redtwine'], [2, 'teal']], fonts: { g: [G('Ma Shan Zheng'), G('Limelight'), G('LXGW WenKai TC', '700')] } }
+    name: { x: 181, y: 1514, s: 54, c: '#ffe2a0', font: `"YouSheBiaoTiHei", ${SANS}`, w: 400, max: 220, none: 'Noel' },
+    gifts: [[0, 'gold'], [1, 'redtwine'], [2, 'teal']], fonts: { g: [G('Alfa Slab One'), G('LXGW WenKai TC', '700')], u: [YOUSHE] } }
 ];
 
 const byId = new Map(SKINS.map(s => [s.id, s]));

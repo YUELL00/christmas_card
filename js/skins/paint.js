@@ -151,10 +151,12 @@ const WAYS = {
 
   scandi: L => [fillAll(L.glyphs)],
 
+  // Felt letters. Small lines get a shallower felt, thinner walls and a tighter shadow, so dense characters keep their
+  // gaps; only the biggest lines are stitched, with a thread that grows with them.
   craft: (L, row, K) => {
-    const big = L.h > 90 && !row.trunk;
-    return [groups(L.glyphs).map(([c, gl]) => relief(boundsOf(gl), K, fillAll(gl, row.trunk ? '#7a4a2e' : ''), { grow: big ? Math.min(6, L.h * 0.05) : 0.8, R: big ? 11 : 4, k: 1.15, smooth: 0.2, bump: 'felt', mat: { env: 'soft', refl: 0.03, gloss: 0.05, shin: 6, amb: 0.52, tint: 'felt' }, side: big ? 9 : 3, sideColor: blend(row.trunk ? '#7a4a2e' : c, '#2a1808', 0.35), sideColor2: '#3a2412', shadow: [{ c: 'rgba(60,34,12,.5)', b: 3, x: 2, y: 4 }, { c: 'rgba(60,34,12,.3)', b: 11, x: 4, y: 11 }] })),
-      big && (g => { g.shadowColor = 'rgba(50,28,10,.6)'; g.shadowBlur = 2 * K; g.shadowOffsetY = 1.6 * K; strokeAll(L.glyphs, '#fbf1dc', 4, [11, 11])(g); })];
+    const h = L.h, big = h > 90 && !row.trunk, s = Math.min(1, h / 110), stitch = h > 120 && !row.trunk, tw = Math.max(1.6, h * 0.016), dash = Math.max(5, h * 0.05);
+    return [groups(L.glyphs).map(([c, gl]) => relief(boundsOf(gl), K, fillAll(gl, row.trunk ? '#7a4a2e' : ''), { grow: big ? Math.min(4, h * 0.03) : 0.4, R: big ? 10 : Math.max(2.5, h * 0.07), k: 1.1, smooth: 0.2, bump: 'felt', bumpK: big ? 0.8 : 0.25 + 0.4 * s, mat: { env: 'soft', refl: 0.03, gloss: 0.05, shin: 6, amb: 0.6, tint: 'felt' }, side: Math.max(1.5, Math.min(8, h * 0.065)), sideColor: blend(row.trunk ? '#7a4a2e' : c, '#2a1808', 0.35), sideColor2: '#3a2412', shadow: [{ c: 'rgba(60,34,12,.45)', b: 1 + 2 * s, x: 1 + s, y: 1.5 + 2.5 * s }, { c: 'rgba(60,34,12,.22)', b: 3 + 8 * s, x: 1 + 3 * s, y: 3 + 8 * s }] })),
+      stitch && (g => { g.shadowColor = 'rgba(50,28,10,.5)'; g.shadowBlur = 1.5 * K; g.shadowOffsetY = 1.2 * K; strokeAll(L.glyphs, '#fbf1dc', tw, [dash, dash * 0.9])(g); })];
   },
 
   ascii: (L, row, K) => {
@@ -185,16 +187,19 @@ const WAYS = {
       g => { g.globalAlpha = big ? 0.95 : 0.86; (big ? strokeAll(L.glyphs, '#ffffff', w * 0.36) : fillAll(L.glyphs, '#ffffff'))(g); }];
   },
 
+  // Gingerbread. Big lines: a cookie in the letters' shape, piped round with icing. Small lines: the piping would
+  // fill a dense character's gaps, so there the letters themselves are iced, on a cookie just a little bigger.
   cozy: (L, row, K) => {
-    const h = L.h, D = fillAll(L.glyphs);
-    return [relief(L.box, K, D, { grow: Math.max(3, h * 0.075), R: Math.max(4, h * 0.09), k: 0.95, smooth: 0.3, bump: 'cookie', mat: { env: 'soft', refl: 0.05, gloss: 0.12, shin: 9, amb: 0.56, gnd: '#7a4018', tint: 'cookie', edge: h * 0.09 }, side: Math.max(3, h * 0.055), sideColor: '#8a4f22', sideColor2: '#5e3212', shadow: [{ c: 'rgba(90,50,20,.45)', b: 4, x: 1, y: 4 }, { c: 'rgba(90,50,20,.28)', b: 12, x: 4, y: 10 }] }),
-      relief([L.box[0] - 6, L.box[1] - 6, L.w + 12, h + 12], K, strokeAll(L.glyphs, '#fffaf0', Math.max(1.8, h * 0.026)), { R: 3.2, k: 1.2, mat: { env: 'soft', refl: 0.08, gloss: 0.7, shin: 26, amb: 0.78, gnd: '#d9c0a0' }, shadow: { c: 'rgba(80,40,10,.4)', b: 2, y: 2 } })];
+    const h = L.h, D = fillAll(L.glyphs), small = h < 70, s = Math.min(1, h / 110);
+    const cookie = relief(L.box, K, D, { grow: small ? Math.max(1.6, h * 0.075) : Math.max(2.4, h * 0.055), R: Math.max(2.5, h * 0.08), k: 0.95, smooth: 0.3, bump: 'cookie', bumpK: small ? 0.4 : 0.8, mat: { env: 'soft', refl: 0.05, gloss: 0.12, shin: 9, amb: 0.56, gnd: '#7a4018', tint: 'cookie', edge: h * 0.09 }, side: Math.max(1.6, h * 0.05), sideColor: '#8a4f22', sideColor2: '#5e3212', shadow: [{ c: 'rgba(90,50,20,.42)', b: 1.5 + 2.5 * s, x: 1, y: 1.5 + 2.5 * s }, { c: 'rgba(90,50,20,.24)', b: 4 + 8 * s, x: 1 + 3 * s, y: 3 + 7 * s }] });
+    const icing = small ? fillAll(L.glyphs, '#fffaf0') : strokeAll(L.glyphs, '#fffaf0', Math.max(1.4, h * 0.02));
+    return [cookie, relief([L.box[0] - 6, L.box[1] - 6, L.w + 12, h + 12], K, icing, { R: small ? Math.max(1.2, h * 0.04) : 3, k: 1.2, mat: { env: 'soft', refl: 0.08, gloss: 0.7, shin: 26, amb: 0.8, gnd: '#d9c0a0' }, shadow: { c: 'rgba(80,40,10,.4)', b: small ? 1 : 2, y: small ? 1 : 2 } })];
   },
 
   winter: (L, row, K) => {
-    const h = L.h, up = Math.max(3, h * 0.05), small = h < 90;
-    return [relief([L.box[0], L.box[1] - up, L.w, h], K, fillAll(L.glyphs, '#ffffff', 0, -up), { grow: Math.max(2, h * 0.02), R: Math.max(3, h * 0.05), k: 1, mat: { env: 'soft', refl: 0.05, gloss: 0.3, amb: 0.82, gnd: '#a9c3e2' }, side: Math.max(4, h * 0.08), sideColor: '#3f6fae', sideColor2: '#1f3f70', shadow: { c: 'rgba(14,44,80,.45)', b: 9, y: 8 } }),
-      ...groups(L.glyphs).map(([c, gl]) => relief(boundsOf(gl), K, fillAll(gl), { R: Math.max(3.5, Math.min(20, h * 0.085)), k: 1.35, smooth: 0.2, mat: { env: 'chrome', pal: ['#ffffff', blend(c, '#ffffff', 0.8), blend(c, '#ffffff', 0.2), blend(c, '#10203a', 0.5), blend(c, '#ffffff', 0.4), '#ffffff'], refl: small ? 0.08 : 0.3, metal: small ? 0 : 0.18, gloss: 1, shin: 32, amb: 0.74 } }))];
+    const h = L.h, up = Math.max(1.2, h * 0.045), small = h < 90;      // a cap of snow on top, a little higher than the letters
+    return [relief([L.box[0], L.box[1] - up, L.w, h], K, fillAll(L.glyphs, '#ffffff', 0, -up), { grow: Math.max(0.9, h * 0.022), R: Math.max(1.5, h * 0.05), k: 1, mat: { env: 'soft', refl: 0.05, gloss: 0.3, amb: 0.82, gnd: '#a9c3e2' }, side: Math.max(1.8, h * 0.075), sideColor: '#2f5f9c', sideColor2: '#173665', shadow: { c: 'rgba(14,44,80,.45)', b: Math.max(3, Math.min(9, h * 0.08)), y: Math.max(2, Math.min(8, h * 0.07)) } }),
+      ...groups(L.glyphs).map(([c, gl]) => relief(boundsOf(gl), K, fillAll(gl), { R: Math.max(1.6, Math.min(20, h * 0.085)), k: 1.35, smooth: 0.2, mat: { env: 'chrome', pal: ['#ffffff', blend(c, '#ffffff', 0.8), blend(c, '#ffffff', 0.2), blend(c, '#10203a', 0.5), blend(c, '#ffffff', 0.4), '#ffffff'], refl: small ? 0.08 : 0.3, metal: small ? 0 : 0.18, gloss: 1, shin: 32, amb: 0.74 } }))];
   },
 
   gothic: (L, row, K) => {

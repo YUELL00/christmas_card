@@ -4,7 +4,7 @@
 //
 // light(src, W, H, o) → Uint8ClampedArray, the lit picture
 //   src     RGBA of the drawing; its alpha is the shape, its colours the paint
-//   o       { K px per unit, R roundness, k steepness, grow, side, sideColor, sideColor2, smooth, bump, mat }
+//   o       { K px per unit, R roundness, k steepness, grow, side, sideColor, sideColor2, smooth, bump, bumpK (how deep), mat }
 //   o.mat   { env 'chrome' | 'soft', pal, metal, refl, gloss, shin, amb, holo, color, gnd, tint }
 
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255);
@@ -109,7 +109,8 @@ export function light(src, W, H, o) {
   h = soften(h, W, H, (o.smooth ?? 0.16) * R);
   for (let i = 0; i < N; i += 1) h[i] *= 0.35 + 0.65 * Math.min(1, D[i] / (R * 0.35));
   const bump = BUMPS[o.bump];
-  if (bump) for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) { const i = y * W + x; if (A[i] > 0) h[i] += K * bump(ox + x / K, oy + y / K); }
+  const bk = K * (o.bumpK ?? 1);
+  if (bump) for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) { const i = y * W + x; if (A[i] > 0) h[i] += bk * bump(ox + x / K, oy + y / K); }
 
   const M = o.mat || {};
   const m = { ...M, pal: (M.pal || LILAC).map(hex) };

@@ -17,7 +17,7 @@ const latest = new Map();       // what a line says → its newest painting, wha
 const queue = new Map();        // key → { make, what, front }
 let busy = 0;
 
-const FALLBACK = han => (/Serif|mincho|OldSong|Ma Shan/.test(han) ? '"Noto Serif SC", "Songti SC", serif' : '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif');
+const FALLBACK = han => (/Serif|mincho|OldSong/.test(han) ? '"Noto Serif SC", "Songti SC", serif' : '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif');
 export const ownStack = skin => `"${skin.words.latin[0]}", "${skin.words.han[0]}", ${FALLBACK(skin.words.han[0])}`;
 
 // ---------------- fonts ----------------
