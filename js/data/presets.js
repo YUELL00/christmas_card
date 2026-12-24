@@ -1,4 +1,4 @@
-// 选内容: eight ready-made cards. Each has words on all four sides of the tree, presents with notes of
+// 选内容: nine ready-made cards. Each has words on all four sides of the tree, presents with notes of
 // their own, a letter, and the look (js/skins) that suits it. They are written in one language each, the
 // one people would say them in, whatever the visitor's language is.
 //
@@ -100,15 +100,27 @@ export const PRESETS = [
       lines('礼物', '我想了很久', '好像什么', '都不缺', '就缺一个', '不用包装的', '你')
     ],
     msg: lines('圣诞快乐。', '本来想写普通朋友的那种祝福，', '写了三次，都不太普通。', '下次见面，可以牵你的手吗？'),
-    gifts: [['candy-cane', '一人咬一头，咬到中间再说。'], ['chocolate', '你吃一颗，剩下的我喂你。'], ['coupon', '不限时，不找零，只限你本人亲自来领。', '抱抱券']] }
+    gifts: [['candy-cane', '一人咬一头，咬到中间再说。'], ['chocolate', '你吃一颗，剩下的我喂你。'], ['coupon', '不限时，不找零，只限你本人亲自来领。', '抱抱券']] },
+
+  // for the family chat group: elders included, so nothing about anyone's age, health, job or school
+  { id: 'family-zh', lang: 'zh', look: 'winter',
+    title: '又到年尾了', line: '有空聚一聚，人齐就最好',
+    text: lines('又到', '年尾了', '大家好吗', '有空聚一聚', '一起吃顿饭', '菜不用很多', '人齐就最好', '圣诞快乐'),
+    sides: [
+      lines('希望', '新一年', '身体都好', '出门都平安', '做事都顺利', '天天都开心', '钱也多一点'),
+      lines('最近', '常下雨', '记得带伞', '开车慢慢来', '塞车不要紧', '平安到就好', '到了说一声'),
+      lines('再过', '一阵子', '就是新年', '年饼要准备', '家里要打扫', '一家人团圆', '想想就开心')
+    ],
+    msg: lines('各位，圣诞快乐！', '一年很快又过去了，', '年尾有空就聚一聚，', '吃顿饭，聊聊天。', '祝大家明年身体健康，', '平平安安，开开心心！'),
+    gifts: [['snow-globe', '摇一摇，在家里也看得到雪。'], ['snowman', '天气这么热，它撑不了多久，快点拆。'], ['white-rabbit', '小时候的味道，一人一颗。']] }
 ];
 
 // The order they are offered in: the visitor's own language moves up, and the classic one is never far.
 const ORDER = {
-  zh: ['classic', 'genz-zh', 'my', 'friends', 'prank', 'love', 'genz-en', 'winter'],
-  en: ['classic', 'genz-en', 'my', 'genz-zh', 'friends', 'prank', 'love', 'winter'],
-  ms: ['my', 'classic', 'genz-en', 'genz-zh', 'friends', 'prank', 'love', 'winter'],
-  ja: ['winter', 'classic', 'genz-en', 'genz-zh', 'my', 'friends', 'prank', 'love']
+  zh: ['classic', 'genz-zh', 'family-zh', 'my', 'friends', 'prank', 'love', 'genz-en', 'winter'],
+  en: ['classic', 'genz-en', 'my', 'genz-zh', 'friends', 'prank', 'love', 'winter', 'family-zh'],
+  ms: ['my', 'classic', 'genz-en', 'genz-zh', 'family-zh', 'friends', 'prank', 'love', 'winter'],
+  ja: ['winter', 'classic', 'genz-en', 'genz-zh', 'my', 'friends', 'prank', 'love', 'family-zh']
 };
 export const presetsFor = lang => (ORDER[lang] || ORDER.en).map(id => PRESETS.find(p => p.id === id));
 

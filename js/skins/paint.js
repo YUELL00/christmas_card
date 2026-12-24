@@ -196,10 +196,12 @@ const WAYS = {
     return [cookie, relief([L.box[0] - 6, L.box[1] - 6, L.w + 12, h + 12], K, icing, { R: small ? Math.max(1.2, h * 0.04) : 3, k: 1.2, mat: { env: 'soft', refl: 0.08, gloss: 0.7, shin: 26, amb: 0.8, gnd: '#d9c0a0' }, shadow: { c: 'rgba(80,40,10,.4)', b: small ? 1 : 2, y: small ? 1 : 2 } })];
   },
 
+  // Letters packed in snow: one clean white rim, piled a little higher on top, with icy blue depth below it.
+  // The letters sit on it only softly rounded (no mirror shine), so the strokes of dense characters stay apart.
   winter: (L, row, K) => {
-    const h = L.h, up = Math.max(1.2, h * 0.045), small = h < 90;      // a cap of snow on top, a little higher than the letters
-    return [relief([L.box[0], L.box[1] - up, L.w, h], K, fillAll(L.glyphs, '#ffffff', 0, -up), { grow: Math.max(0.9, h * 0.022), R: Math.max(1.5, h * 0.05), k: 1, mat: { env: 'soft', refl: 0.05, gloss: 0.3, amb: 0.82, gnd: '#a9c3e2' }, side: Math.max(1.8, h * 0.075), sideColor: '#2f5f9c', sideColor2: '#173665', shadow: { c: 'rgba(14,44,80,.45)', b: Math.max(3, Math.min(9, h * 0.08)), y: Math.max(2, Math.min(8, h * 0.07)) } }),
-      ...groups(L.glyphs).map(([c, gl]) => relief(boundsOf(gl), K, fillAll(gl), { R: Math.max(1.6, Math.min(20, h * 0.085)), k: 1.35, smooth: 0.2, mat: { env: 'chrome', pal: ['#ffffff', blend(c, '#ffffff', 0.8), blend(c, '#ffffff', 0.2), blend(c, '#10203a', 0.5), blend(c, '#ffffff', 0.4), '#ffffff'], refl: small ? 0.08 : 0.3, metal: small ? 0 : 0.18, gloss: 1, shin: 32, amb: 0.74 } }))];
+    const h = L.h, s = Math.min(1, h / 110), rim = Math.max(1.8, h * 0.042), up = rim * 0.5;
+    return [relief([L.box[0], L.box[1] - up, L.w, h], K, fillAll(L.glyphs, '#ffffff', 0, -up), { grow: rim, R: rim * 1.2, k: 0.9, mat: { color: '#ffffff', env: 'soft', refl: 0.04, gloss: 0.35, shin: 20, amb: 0.86, gnd: '#b9d2ec' }, side: Math.max(1.5, h * 0.045), sideColor: '#3c5f5a', sideColor2: '#1f3a38', shadow: { c: 'rgba(16,40,44,.4)', b: 2 + 5 * s, y: 2 + 5 * s } }),
+      ...groups(L.glyphs).map(([c, gl]) => relief(boundsOf(gl), K, fillAll(gl), { R: Math.max(1.5, Math.min(7, h * 0.045)), k: 1, smooth: 0.25, mat: { env: 'soft', refl: 0.08, gloss: 0.6, shin: 28, amb: 0.78, gnd: blend(c, '#0d1f3a', 0.5) } }))];
   },
 
   gothic: (L, row, K) => {
